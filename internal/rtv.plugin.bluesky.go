@@ -27,10 +27,8 @@ import (
 //                                indexedAt, likeCount, repostCount,
 //                                replyCount, quoteCount }] }
 //
-// Residency: public-research-infrastructure. Bluesky is US-hosted but the
-// AT Protocol is an open standard with the public data accessible without
-// auth — same admissibility tier as ArXiv/OpenAlex (eu_strict + the
-// include-public-research opt-in).
+// Residency: per sourceResidency (rtv.plugin_residency.go) — not EU since
+// v2.30.0 (owner ruling 2026-11-28: linkup is the only EU source).
 // ---------------------------------------------------------------------------
 
 const (

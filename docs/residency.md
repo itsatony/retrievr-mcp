@@ -32,6 +32,9 @@ The EU-mode gate (Hook #2) admits providers whose `Region` is one of:
 - `RegionUKAdequacy` (UK, currently covered by EU adequacy decision)
 - `RegionPublicResearch` IF `IncludePublicResearch=true` is set
 
+⚠ Since v2.30.0 no source carries `UK-adequacy` or
+`public-research-infrastructure`, so the gate admits linkup alone.
+
 Everything else is filtered out pre-fanout with
 `reason: "eu_strict_mode"` in `MergedSearchResult.SourcesSkipped`.
 
@@ -68,6 +71,6 @@ When adding a Wave-2/3 provider:
    `residencyOf(<id>)`. A search source is `US` or `unknown` unless the
    owner rules it EU (it is then in the subprocessor list).
 2. Add the provider to this table.
-4. If the residency is anything other than `RegionUS / DPAUnknown`,
+3. If the residency is anything other than `RegionUS / DPAUnknown`,
    include the supporting documentation reference (DPA URL, etc.) in
    the PR description.

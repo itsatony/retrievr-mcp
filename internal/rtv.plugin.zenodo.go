@@ -58,7 +58,8 @@ import (
 // Free, no auth, public CERN-hosted infrastructure. Polite-pool guidance
 // is informal but honored: short user-agent, modest request rate.
 //
-// Residency: EU (CERN, Geneva — Swiss site honoring EU adequacy norms).
+// Residency: per sourceResidency (rtv.plugin_residency.go) — not EU since
+// v2.30.0 (owner ruling 2026-11-28: linkup is the only EU source).
 // ---------------------------------------------------------------------------
 
 const (

@@ -16,7 +16,7 @@ live in `DefaultFallbackConfig` (internal/rtv.router.go).
 | ------------------ | -------------------------------------------- | ------------------------------------------------------------------------- | ------------------------------------------------------ |
 | `deep_research`    | `s2`, `openalex`                             | `arxiv`, `crossref`, `europmc`, `pubmed`, `dblp`, `ads`, `core`, `openaire` | Scholarly evidence-gathering, broad coverage          |
 | `primary_source`   | `europmc`, `openalex`                        | `crossref`, `s2`, `arxiv`, `pubmed`, `core`, `openaire`, `zenodo`         | OA-biased scholarly retrieval. Unpaywall enrichment runs post-merge when configured |
-| `quick_lookup`     | `staan`, `kagi`, `mojeek`, `serpapi`         | `brave`, `exa`, `linkup`, `wikipedia`                                     | Fast web answer; premium first, free fallback         |
+| `quick_lookup`     | `linkup`, `staan`, `kagi`, `mojeek`, `serpapi` | `brave`, `exa`, `wikipedia`                                             | Fast web answer; premium first, free fallback         |
 | `code_provenance`  | `npm`, `pypi`, `crates`, `pkggodev`          | `github`, `arxiv`, `dblp`, `s2`                                           | Package registries → repo → CS literature              |
 | `news`             | `newsapi`, `serpapinews`                     | `gdelt`, `brave`, `exa`, `wikipedia`                                      | Premium news APIs → open monitoring → web              |
 | `reference`        | `wolframalpha`, `kgapi`                      | `wikidata`, `wikipedia`                                                   | Structured facts → knowledge graphs → encyclopedia     |
@@ -75,15 +75,12 @@ The EU-mode gate runs **after** intent resolution. Under `eu_strict`,
 the gate filters the chain's primary + fallback sets — non-EU providers
 in the chain are simply skipped. Practical implications:
 
-- `code_provenance` under `eu_strict` will lose GitHub (US) and most of
-  the package registries (US). The chain effectively becomes empty
-  unless you opt in via `IncludePublicResearch=true` (admits npm/PyPI
-  as PRI tier).
-- `news` under `eu_strict` loses NewsAPI / SerpAPI News (both US). GDELT
-  is a US project but the underlying corpus is global; treat as US.
-- `quick_lookup` under `eu_strict` keeps Staan (EU) and Mojeek (UK adequacy) but drops
-  Kagi / SerpAPI / Brave / Exa.
-- `reference` under `eu_strict` is essentially Wikidata + Wikipedia.
+- ⛔ Since v2.30.0 (owner ruling 2026-11-28) **linkup is the only source
+  labelled EU**, so under `eu_strict` every intent searches linkup alone or
+  nothing. When a chain's primary rung gates to nothing, its gated fallback
+  rung is promoted (linkup leads `quick_lookup`'s primary rung and sits in
+  `news`). `IncludePublicResearch` admits nothing (no source carries that
+  label any more).
 
 For regulated deployments where you want **fail-safe** rather than
 **silent-drop**, use explicit `sources` instead of `Intent`:

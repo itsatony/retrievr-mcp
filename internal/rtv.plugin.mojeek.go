@@ -34,7 +34,8 @@ import (
 // Free dev tier (~1k/mo); paid above. Mojeek runs its own index (UK
 // adequacy). Per-call credential: `mojeek`. Refuses to start without
 // a key.
-// Residency: UK adequacy (Mojeek Ltd, Crawley UK).
+// Residency: per sourceResidency (rtv.plugin_residency.go) — not EU since
+// v2.30.0 (owner ruling 2026-11-28: linkup is the only EU source).
 // ---------------------------------------------------------------------------
 
 const (

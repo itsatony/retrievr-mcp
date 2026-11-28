@@ -505,7 +505,8 @@ func TestStaan_IsRegisteredAndCatalogued(t *testing.T) {
 	_, isStaan := f().(*StaanPlugin)
 	assert.True(t, isStaan)
 	assert.Equal(t, CategoryWeb, sourceCategories[SourceStaan])
-	assert.Equal(t, SourceStaan, DefaultFallbackConfig().Chains[fallbackChainQuickLookup].Primary[0])
+	assert.Equal(t, SourceLinkup, DefaultFallbackConfig().Chains[fallbackChainQuickLookup].Primary[0], "v2.30.0: linkup, the one EU source, leads quick_lookup")
+	assert.Contains(t, DefaultFallbackConfig().Chains[fallbackChainQuickLookup].Primary, SourceStaan)
 }
 
 // ---------------------------------------------------------------------------

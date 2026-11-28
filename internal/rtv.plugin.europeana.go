@@ -31,8 +31,8 @@ import (
 //
 // Auth: free API key required (Europeana developer portal). Pass via
 //       X-Retrievr-Cred-europeana per-call or sources.europeana.api_key.
-// Residency: EU (Europeana Foundation, The Hague NL). DPA signed.
-// Admissible under eu_strict.
+// Residency: per sourceResidency (rtv.plugin_residency.go) — not EU since
+// v2.30.0 (owner ruling 2026-11-28: linkup is the only EU source).
 // ---------------------------------------------------------------------------
 
 const (

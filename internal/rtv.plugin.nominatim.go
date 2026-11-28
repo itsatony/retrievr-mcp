@@ -30,7 +30,8 @@ import (
 //     [{ place_id, licence, osm_type, osm_id, boundingbox, lat, lon,
 //        display_name, class, type, importance, address: { ... } }]
 //
-// Residency: UK (OSMF, UK-adequacy under EU GDPR). Admissible under eu_strict.
+// Residency: per sourceResidency (rtv.plugin_residency.go) — not EU since
+// v2.30.0 (owner ruling 2026-11-28: linkup is the only EU source).
 // ---------------------------------------------------------------------------
 
 const (

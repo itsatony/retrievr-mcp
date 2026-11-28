@@ -10,7 +10,7 @@ and orthogonal to the rest of the search surface.
 |---|---|
 | `off` | No-op. Every registered provider participates. Default. |
 | `eu_preferred` | Same admission rules as `off` in cycle-2; the result-level "prefer EU" semantic is reserved for v1.7+. Cycle-2 emits an audit-warn when EU sources alone yield zero results. |
-| `eu_strict` | Only EU-resident or UK-adequacy providers admitted. Optional `IncludePublicResearch` flag widens admission to public-research-infrastructure providers (ArXiv, OpenAlex, CrossRef, Semantic Scholar, PubMed, Wikipedia, Unpaywall). |
+| `eu_strict` | Only EU-resident or UK-adequacy providers admitted — since v2.30.0 that is **linkup alone** (owner ruling 2026-11-28; `docs/residency.md`). The optional `IncludePublicResearch` flag admits sources labelled public-research-infrastructure, of which there are none since v2.30.0. |
 
 ## Six audit hooks
 
@@ -123,8 +123,8 @@ defer cleanup()
 
 ## Caveats
 
-- `eu_strict + IncludePublicResearch=true` admits providers that are US-hosted
-  but provide bibliographic public-good metadata. Operators should explicitly
+- `eu_strict + IncludePublicResearch=true` admits sources labelled
+  public-research-infrastructure — none since v2.30.0. Operators should explicitly
   opt in based on their compliance posture — this isn't a default-on relaxation.
 - "EU-resident" is a vendor claim. retrievr enforces the gate against the
   ResidencyTag the plugin declares; verifying that the upstream provider

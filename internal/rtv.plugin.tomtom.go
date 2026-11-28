@@ -15,7 +15,7 @@ import (
 // ---------------------------------------------------------------------------
 // TomTom Search API place-search provider — v3 cycle 3 / v2.4.0.
 //
-// EU-resident commercial provider (Amsterdam, NL) with strong POI coverage.
+// Commercial provider (Amsterdam, NL) with strong POI coverage.
 // Free tier: 2,500 requests/day. Paid: ~$0.75/1k beyond.
 //
 // API: GET https://api.tomtom.com/search/2/search/<query>.json
@@ -31,8 +31,8 @@ import (
 //                           viewport: { topLeftPoint, btmRightPoint },
 //                           poi: { name, categories, classifications } }] }
 //
-// Residency: EU (TomTom International BV, Amsterdam NL). Signed DPA on
-// enterprise contracts; covered-by-SCC otherwise. Admissible under eu_strict.
+// Residency: per sourceResidency (rtv.plugin_residency.go) — not EU since
+// v2.30.0 (owner ruling 2026-11-28: linkup is the only EU source).
 // ---------------------------------------------------------------------------
 
 const (

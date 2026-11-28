@@ -37,9 +37,8 @@ import (
 //
 // Auth: none. UA header recommended.
 // Residency: US-hosted (Wikimedia Foundation), but the data is openly-
-// licensed public infrastructure → tagged public-research-infrastructure
-// per `RegionPublicResearch`. Admissible under eu_strict ONLY when the
-// operator opts in to public-research-infrastructure inclusion.
+// licensed public infrastructure. Residency: US per sourceResidency since
+// v2.30.0; blocked under eu_strict.
 // ---------------------------------------------------------------------------
 
 const (

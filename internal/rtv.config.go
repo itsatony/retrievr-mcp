@@ -138,9 +138,9 @@ type EUModeConfig struct {
 	// Empty defaults to "off" (cycle-2 default; flips to "eu_preferred" in v2.0.0).
 	Mode string `yaml:"mode" validate:"omitempty,oneof=off eu_preferred eu_strict"`
 
-	// IncludePublicResearch widens eu_strict to admit public-research-
-	// infrastructure providers (ArXiv, OpenAlex, CrossRef, Semantic Scholar,
-	// PubMed, Wikipedia, Unpaywall). Ignored when Mode != eu_strict.
+	// IncludePublicResearch widens eu_strict to admit sources labelled
+	// public-research-infrastructure. ⚠ No built-in source carries that label
+	// since v2.30.0, so this admits nothing today. Ignored when Mode != eu_strict.
 	IncludePublicResearch bool `yaml:"include_public_research"`
 }
 

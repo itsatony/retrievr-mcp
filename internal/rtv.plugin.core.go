@@ -46,10 +46,10 @@ import (
 //   }
 //
 // Free with registration (https://core.ac.uk/services/api). 350M+ OA works.
-// Hosted by Open University (UK) — UK adequacy.
+// Hosted by Open University (UK).
 //
-// Residency: UK (Open University). Admissible eu_preferred under UK
-// adequacy decision; blocked under eu_strict unless IncludePublicResearch.
+// Residency: per sourceResidency (rtv.plugin_residency.go) — not EU since
+// v2.30.0 (owner ruling 2026-11-28: linkup is the only EU source).
 // ---------------------------------------------------------------------------
 
 const (

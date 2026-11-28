@@ -33,6 +33,17 @@ was EU (2.29.1).
   eu_strict" for any source but linkup. `docs/source-catalogue.json`
   regenerated; `residency_verified_at` is `2026-11-28` for every source.
 
+### Changed — `eu_strict` routing
+
+- Under `eu_strict`, an intent whose primary rung gates to nothing now
+  PROMOTES its gated fallback rung (it used to answer an empty success
+  without searching). `quick_lookup`'s default chain leads with `linkup`
+  (`linkup, staan, kagi, mojeek, serpapi` → `brave, exa, wikipedia`).
+- `IncludePublicResearch` / `include_public_research` admits nothing any more:
+  no source carries `public-research-infrastructure`.
+- The model-facing `rtv_search` text says eu_strict admits only EU-resident
+  sources (today: linkup).
+
 ### Consumers
 
 - obol folds the web-search floor over the catalogue it compiles: it must

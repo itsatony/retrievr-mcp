@@ -22,8 +22,8 @@ import (
 //     { results: [ { type, name, url, content } ] }
 //
 // Residency: **EU** (Linkup SAS, France) with a signed DPA. Primary admit
-// in eu_strict mode and the headline EU-resident web provider. This is the
-// only Wave-1 provider not blocked by the eu_strict gate.
+// in eu_strict mode and, since v2.30.0 (owner ruling 2026-11-28), the ONLY
+// source labelled EU — the only one the eu_strict gate admits.
 // ---------------------------------------------------------------------------
 
 // Identity / config constants.

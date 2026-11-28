@@ -73,7 +73,7 @@ for _, r := range result.Results {
 ```yaml
 eu_mode:
   mode: "eu_strict"
-  include_public_research: true   # admit ArXiv, OpenAlex, etc.
+  include_public_research: true   # admits nothing since v2.30.0 (no source carries the label)
 ```
 
 Then in code:

@@ -32,7 +32,8 @@ import (
 //                                  street, housenumber, postcode, type,
 //                                  extent } }] }
 //
-// Residency: EU (Komoot, Berlin DE). Admissible under eu_strict.
+// Residency: per sourceResidency (rtv.plugin_residency.go) — not EU since
+// v2.30.0 (owner ruling 2026-11-28: linkup is the only EU source).
 // ---------------------------------------------------------------------------
 
 const (

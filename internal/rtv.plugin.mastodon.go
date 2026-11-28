@@ -65,9 +65,6 @@ const (
 	mastodonCategoriesHint = "public statuses (posts) on a Mastodon instance — content is the post text (HTML-stripped); filters.language post-filters on Status.language with fail-open on missing metadata"
 )
 
-// Extra-key constants.
-const ()
-
 // ---------------------------------------------------------------------------
 // Mastodon wire types
 // ---------------------------------------------------------------------------

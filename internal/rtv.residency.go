@@ -30,9 +30,9 @@ const (
 	// RegionGlobal — multi-region or unspecified hosting.
 	RegionGlobal Region = "global"
 
-	// RegionPublicResearch — public research infrastructure (e.g., ArXiv,
-	// OpenAlex, Wikipedia). US-hosted but openly-accessible scientific
-	// metadata; admissible under eu_strict only with explicit opt-in.
+	// RegionPublicResearch — public research infrastructure, admissible under
+	// eu_strict only with explicit opt-in. ⚠ No built-in source carries it
+	// since v2.30.0 (sourceResidency), so the opt-in admits nothing today.
 	RegionPublicResearch Region = "public-research-infrastructure"
 
 	// RegionUnknown — residency not yet verified.

@@ -126,7 +126,7 @@ emits `ErrCredentialRequired`. Use `rtv_list_sources` for the live truth.
 
 | ID | Name | Content types | Key/Free | Notes |
 |---|---|---|---|---|
-| `staan` | Staan | any | key | EU index, EU-hosted (OVHcloud France); domain filters; `language` selects a documented `market`; offset paging in pages of 10 up to offset 30; no date filter. |
+| `staan` | Staan | any | key | European index (Paris); residency unknown since v2.30.0; domain filters; `language` selects a documented `market`; offset paging in pages of 10 up to offset 30; no date filter. |
 
 ---
 
@@ -163,7 +163,7 @@ whatever is enabled in the running tenant). Explicit `sources` overrides
 |---|---|---|
 | `deep_research` | `s2`, `openalex` | `arxiv`, `crossref`, `europmc`, `pubmed`, `dblp`, `ads`, `core`, `openaire` |
 | `primary_source` | `europmc`, `openalex` | `crossref`, `s2`, `arxiv`, `pubmed`, `core`, `openaire`, `zenodo` |
-| `quick_lookup` | `staan`, `kagi`, `mojeek`, `serpapi` | `brave`, `exa`, `linkup`, `wikipedia` |
+| `quick_lookup` | `linkup`, `staan`, `kagi`, `mojeek`, `serpapi` | `brave`, `exa`, `wikipedia` |
 | `code_provenance` | `npm`, `pypi`, `crates`, `pkggodev` | `github`, `arxiv`, `dblp`, `s2` |
 | `news` | `newsapi`, `serpapinews` | `gdelt`, `brave`, `exa`, `wikipedia` |
 | `reference` | `wolframalpha`, `kgapi` | `wikidata`, `wikipedia` |

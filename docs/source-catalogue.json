@@ -1102,7 +1102,7 @@
     {
       "id": "staan",
       "name": "Staan",
-      "description": "Web search on a proprietary European index (Staan / European Search Perspective, Paris; hosted on OVHcloud France). Paid; 1,000 free requests/month, then €2 per 1,000. 10 results per page, up to 4 pages. Per-call credential: staan.",
+      "description": "Web search on a proprietary European index (Staan / European Search Perspective, Paris). Residency unknown; blocked under eu_strict. Paid; 1,000 free requests/month, then €2 per 1,000. 10 results per page, up to 4 pages. Per-call credential: staan.",
       "category": "web",
       "content_types": [
         "any"

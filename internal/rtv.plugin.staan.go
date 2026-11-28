@@ -10,7 +10,6 @@ import (
 	"strconv"
 	"strings"
 	"sync"
-	"time"
 )
 
 // ---------------------------------------------------------------------------
@@ -76,7 +75,7 @@ import (
 const (
 	staanPluginID          = SourceStaan
 	staanPluginName        = "Staan"
-	staanPluginDescription = "EU web search on a proprietary European index (Staan / European Search Perspective, Paris; hosted on OVHcloud France). Paid; 1,000 free requests/month, then €2 per 1,000. 10 results per page, up to 4 pages. Per-call credential: staan."
+	staanPluginDescription = "Web search on a proprietary European index (Staan / European Search Perspective, Paris; hosted on OVHcloud France). Paid; 1,000 free requests/month, then €2 per 1,000. 10 results per page, up to 4 pages. Per-call credential: staan."
 
 	staanDefaultBaseURL = "https://api.staan.ai"
 	staanSearchPath     = "/v2/search/web"
@@ -103,12 +102,6 @@ const (
 	// held by the operator (ruling 2026-10-19, vaik8s#1331).
 	staanSubprocessorURL = "https://staan.ai/privacy-policy"
 )
-
-// staanResidencyVerifiedAt is when Staan's residency posture was last
-// verified: EU hosting read from its own documentation (FAQ + privacy policy)
-// on 2026-10-18; the signed DPA confirmed by operator ruling 2026-10-19
-// (vaik8s#1331).
-var staanResidencyVerifiedAt = time.Date(2026, 10, 19, 0, 0, 0, 0, time.UTC)
 
 // SourceMetadata keys specific to Staan.
 const (
@@ -281,16 +274,8 @@ func (p *StaanPlugin) Capabilities() SourceCapabilities {
 	}
 }
 
-// Residency — EU (OVHcloud France), DPA signed. Operator ruling 2026-10-19:
-// full EU compliance, DPA in place; vaik8s#1331.
-func (*StaanPlugin) Residency() ResidencyTag {
-	return ResidencyTag{
-		Region:          RegionEU,
-		DPAStatus:       DPASigned,
-		SubprocessorURL: staanSubprocessorURL,
-		LastVerifiedAt:  staanResidencyVerifiedAt,
-	}
-}
+// Residency reports the source's row in sourceResidency (rtv.plugin_residency.go).
+func (*StaanPlugin) Residency() ResidencyTag { return residencyOf(SourceStaan) }
 
 // Initialize wires the plugin from PluginConfig.
 func (p *StaanPlugin) Initialize(_ context.Context, cfg PluginConfig) error {

@@ -230,9 +230,9 @@ When every source fails, Go callers get an `*AllSourcesFailedError`;
 | Semantic Scholar | `s2` | paper | optional | citation graph, references |
 | OpenAlex | `openalex` | paper | optional | 250M+ works, open metadata |
 | HuggingFace | `huggingface` | model, dataset | optional | 1M+ models, 100K+ datasets |
-| Europe PMC | `europmc` | paper | none | 40M+ biomedical, full text (**EU-resident**) |
+| Europe PMC | `europmc` | paper | none | 40M+ biomedical, full text |
 | CrossRef | `crossref` | paper | none (polite pool with `mailto`) | 150M+ DOI metadata |
-| DBLP | `dblp` | paper | none | 7M+ CS publications (**EU-resident**) |
+| DBLP | `dblp` | paper | none | 7M+ CS publications |
 | NASA ADS | `ads` | paper | **required for use** | 16M+ astronomy/astrophysics |
 | bioRxiv | `biorxiv` | paper | none | preprints, **date-range search only** |
 
@@ -242,7 +242,7 @@ When every source fails, Go callers get an `*AllSourcesFailedError`;
 |--------|----|---------|-----|-------|
 | Exa | `exa` | web | **required** | neural + keyword web search |
 | Brave | `brave` | web, image | **required** | independent web index, image search |
-| Linkup | `linkup` | web | **required** | **EU-resident** web answers |
+| Linkup | `linkup` | web | **required** | web answers — **the only EU source** (owner ruling 2026-11-28) |
 | Firecrawl | `firecrawl` | web | **required** | markdown extraction from arbitrary URLs |
 | GitHub | `github` | code | **required** | repos + code, optional token raises 60→5000 req/h |
 | Wikipedia | `wikipedia` | encyclopedia | none | extract + summary |
@@ -300,7 +300,7 @@ When every source fails, Go callers get an `*AllSourcesFailedError`;
 | Dimensions | `dimensions` | paper | **required** | premium citation graph |
 | Lens.org | `lens` | paper, patent | **required** | premium scholarly + patents |
 | Kagi | `kagi` | web | **required** | premium ad-free search |
-| Mojeek | `mojeek` | web | **required** | **EU-resident** independent index |
+| Mojeek | `mojeek` | web | **required** | independent UK index |
 | SerpAPI | `serpapi` | web | **required** | Google SERP via SerpAPI |
 | Wolfram Alpha | `wolframalpha` | reference | **required** | computational facts |
 | Google KG | `kgapi` | reference | **required** | Knowledge Graph entity lookup |
@@ -311,7 +311,7 @@ When every source fails, Go callers get an `*AllSourcesFailedError`;
 
 | Source | ID | Content | Key | Notes |
 |--------|----|---------|-----|-------|
-| Staan | `staan` | web | **required** | **EU index, hosted on OVHcloud France**; DPA signed; 10 results/page, offset ≤ 30; leads the `quick_lookup` primary rung once enabled |
+| Staan | `staan` | web | **required** | European index (Paris); residency **unknown** since v2.30.0 (owner ruling 2026-11-28); 10 results/page, offset ≤ 30; leads the `quick_lookup` primary rung once enabled |
 
 Use `rtv_list_sources` for the runtime catalog (capabilities, residency, free-tier flag).
 

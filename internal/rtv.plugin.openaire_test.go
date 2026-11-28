@@ -48,13 +48,6 @@ func TestOpenAIRE_Capabilities(t *testing.T) {
 	assert.Contains(t, caps.Kinds, KindPaper)
 }
 
-func TestOpenAIRE_Residency(t *testing.T) {
-	t.Parallel()
-	p := &OpenAIREPlugin{}
-	tag := p.Residency()
-	assert.Equal(t, RegionEU, tag.Region)
-}
-
 func TestOpenAIRE_Search_HappyPath(t *testing.T) {
 	t.Parallel()
 	results := []openaireResult{{

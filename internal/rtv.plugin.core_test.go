@@ -48,13 +48,6 @@ func TestCORE_Capabilities(t *testing.T) {
 	assert.Contains(t, caps.Kinds, KindPaper)
 }
 
-func TestCORE_Residency(t *testing.T) {
-	t.Parallel()
-	p := &COREPlugin{}
-	tag := p.Residency()
-	assert.Equal(t, RegionUKAdequacy, tag.Region)
-}
-
 func TestCORE_Search_HappyPath(t *testing.T) {
 	t.Parallel()
 	results := []coreResult{{

@@ -209,14 +209,8 @@ func (p *PerplexityPlugin) Capabilities() SourceCapabilities {
 	}
 }
 
-// Residency — US.
-func (*PerplexityPlugin) Residency() ResidencyTag {
-	return ResidencyTag{
-		Region:         RegionUS,
-		DPAStatus:      DPAUnknown,
-		LastVerifiedAt: residencyVerifiedAt,
-	}
-}
+// Residency reports the source's row in sourceResidency (rtv.plugin_residency.go).
+func (*PerplexityPlugin) Residency() ResidencyTag { return residencyOf(SourcePerplexity) }
 
 // Initialize.
 func (p *PerplexityPlugin) Initialize(_ context.Context, cfg PluginConfig) error {

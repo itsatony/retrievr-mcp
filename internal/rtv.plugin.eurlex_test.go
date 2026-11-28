@@ -49,13 +49,6 @@ func TestEURLex_Capabilities(t *testing.T) {
 	assert.True(t, caps.SupportsLanguageFilter)
 }
 
-func TestEURLex_Residency(t *testing.T) {
-	t.Parallel()
-	p := &EURLexPlugin{}
-	tag := p.Residency()
-	assert.Equal(t, RegionEU, tag.Region)
-}
-
 func TestEURLex_Search_HappyPath(t *testing.T) {
 	t.Parallel()
 	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {

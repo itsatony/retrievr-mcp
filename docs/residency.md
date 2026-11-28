@@ -1,32 +1,28 @@
 # Provider Residency Table
 
-Source of truth: `internal/rtv.plugin_residency.go` (cycle-1 plugins) +
-each Wave-1/2 plugin's `Residency()` method. Surfaced at runtime via
-`rtv_list_sources` (`Region`, `DPAStatus`, `SubprocessorURL`,
-`LastVerifiedAt` fields per `SourceInfo`).
+Source of truth: ONE TABLE, `sourceResidency` in
+`internal/rtv.plugin_residency.go` (since v2.30.0). Every plugin's
+`Residency()` reads its row there and nowhere else; a source with no row is
+`unknown`. Surfaced at runtime via `rtv_list_sources` and `Catalogue()`
+(`Region`, `DPAStatus`, `SubprocessorURL`, `LastVerifiedAt`).
 
-## Cycle-3 (v2.0.0) snapshot
+## v2.30.0 — linkup is the only EU source
 
-| Source | Region | DPA | Notes |
-|---|---|---|---|
-| **DBLP** | EU | n/a | Schloss Dagstuhl, Germany — admitted under eu_strict |
-| **Europe PMC** | UK-adequacy | n/a | EBI, Hinxton — admitted under eu_strict (UK adequacy decision) |
-| **Linkup** | EU | signed | Linkup SAS, France — primary EU web provider; signed DPA |
-| ArXiv | public-research-infrastructure | n/a | Cornell, US — eu_strict opt-in via `IncludePublicResearch=true` |
-| OpenAlex | public-research-infrastructure | n/a | OurResearch, US — same opt-in |
-| CrossRef | public-research-infrastructure | n/a | same opt-in |
-| Semantic Scholar | public-research-infrastructure | n/a | AI2, US — same opt-in |
-| PubMed | public-research-infrastructure | n/a | NLM, US — same opt-in |
-| Wikipedia | public-research-infrastructure | n/a | WMF, US/global — same opt-in |
-| Unpaywall | public-research-infrastructure | n/a | OurResearch, US — same opt-in (enrichment hook) |
-| HuggingFace | US | unknown | Blocked under eu_strict |
-| NASA ADS | US | unknown | Harvard CfA — blocked under eu_strict |
-| bioRxiv | US | unknown | CSHL — blocked under eu_strict |
-| Exa | US | unknown | Blocked under eu_strict |
-| Brave Search | US | unknown | Blocked under eu_strict (verify Pro tier separately) |
-| Firecrawl | US | unknown | Blocked under eu_strict |
-| GitHub | US | unknown | Blocked under eu_strict |
-| Perplexity | US | unknown | Blocked under eu_strict |
+⛔ **Owner ruling 2026-11-28 (binding):** for search, **Linkup is the only
+valid EU offering**. Every other source is `US` (the provider is US-hosted)
+or `unknown` (anything else — including EU- or UK-based providers that are
+not in the platform's subprocessor list, AVV Anlage 3). This supersedes the
+2026-10-19 operator ruling that Staan was EU (v2.29.1).
+
+| Region | Sources |
+|---|---|
+| `EU` | `linkup` (Linkup SAS, France; DPA signed) |
+| `unknown` | `core`, `crossref`, `datacite`, `dblp`, `epoops`, `eurlex`, `europeana`, `europmc`, `here`, `lens`, `mastodon`, `mojeek`, `nominatim`, `openaire`, `osmoverpass`, `photon`, `staan`, `tomtom`, `zenodo` |
+| `US` | every other source |
+
+`TestSourceResidency_LinkupIsTheOnlyEUSource` pins it: no row may be `EU`,
+`UK-adequacy`, `public-research-infrastructure` or `global` except linkup's
+`EU`. Mastodon's former `extra.region` operator declaration is ignored.
 
 ## What "admitted under eu_strict" means
 
@@ -68,11 +64,10 @@ material changes.
 
 When adding a Wave-2/3 provider:
 
-1. Implement `Residency() ResidencyTag` returning the correct Region +
-   DPAStatus.
-2. Set `LastVerifiedAt: residencyVerifiedAt` (or a per-plugin date if
-   verification cadence diverges).
-3. Add the provider to this table.
+1. Add its row to `sourceResidency` and make `Residency()` return
+   `residencyOf(<id>)`. A search source is `US` or `unknown` unless the
+   owner rules it EU (it is then in the subprocessor list).
+2. Add the provider to this table.
 4. If the residency is anything other than `RegionUS / DPAUnknown`,
    include the supporting documentation reference (DPA URL, etc.) in
    the PR description.

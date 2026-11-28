@@ -26,7 +26,7 @@ func newMastodonTestPlugin(t *testing.T, baseURL, region string) *MastodonPlugin
 		BaseURL:   baseURL,
 		RateLimit: 100,
 		Extra: map[string]string{
-			mastodonExtraRegion: region,
+			"region": region, // ignored since v2.30.0 — kept to prove it
 		},
 	}
 	require.NoError(t, p.Initialize(context.Background(), cfg))
@@ -52,27 +52,17 @@ func TestMastodon_Capabilities(t *testing.T) {
 	assert.Equal(t, mastodonMaxLimitCap, caps.MaxResultsPerQuery)
 }
 
-// TestMastodon_Residency_DefaultIsEU confirms the unconfigured/default
-// instance tags as EU (so the eu_strict gate admits without opt-in).
-func TestMastodon_Residency_DefaultIsEU(t *testing.T) {
+// TestMastodon_Residency_IsUnknownWhateverTheConfigSays pins the owner ruling
+// of 2026-11-28: an operator's `extra.region` claim no longer makes a
+// Mastodon instance EU — the source is unknown and never passes IsEU().
+func TestMastodon_Residency_IsUnknownWhateverTheConfigSays(t *testing.T) {
 	t.Parallel()
-	p := &MastodonPlugin{}
-	require.NoError(t, p.Initialize(context.Background(), PluginConfig{Enabled: true}))
-	tag := p.Residency()
-	assert.Equal(t, RegionEU, tag.Region)
-	assert.True(t, tag.Region.IsEU(), "default Mastodon must be admissible under eu_strict")
-}
-
-// TestMastodon_Residency_DynamicByConfig confirms operator-declared region
-// drives residency. Pointing at a US instance MUST flip the tag so the
-// eu_strict gate stays truthful.
-func TestMastodon_Residency_DynamicByConfig(t *testing.T) {
-	t.Parallel()
-	p := newMastodonTestPlugin(t, "https://us-instance.example", string(RegionUS))
-	tag := p.Residency()
-	assert.Equal(t, RegionUS, tag.Region)
-	assert.False(t, tag.Region.IsEU(),
-		"US-declared instance must NOT pass IsEU() — eu_strict gate truthfulness depends on it")
+	for _, declared := range []string{"", string(RegionEU), string(RegionUKAdequacy), string(RegionUS)} {
+		p := newMastodonTestPlugin(t, "https://instance.example", declared)
+		tag := p.Residency()
+		assert.Equal(t, RegionUnknown, tag.Region, "declared %q", declared)
+		assert.False(t, tag.Region.IsEU(), "declared %q must not pass an EU gate", declared)
+	}
 }
 
 func TestMastodon_Search_HappyPath(t *testing.T) {

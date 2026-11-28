@@ -177,13 +177,9 @@ func (p *ScrapingdogYouTubePlugin) Capabilities() SourceCapabilities {
 	}
 }
 
-// Residency — US-resident (Scrapingdog AWS US infra).
+// Residency reports the source's row in sourceResidency (rtv.plugin_residency.go).
 func (*ScrapingdogYouTubePlugin) Residency() ResidencyTag {
-	return ResidencyTag{
-		Region:         RegionUS,
-		DPAStatus:      DPAUnknown,
-		LastVerifiedAt: residencyVerifiedAt,
-	}
+	return residencyOf(SourceScrapingdogYouTube)
 }
 
 // Initialize wires the plugin from PluginConfig.

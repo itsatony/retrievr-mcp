@@ -36,7 +36,7 @@ import (
 const (
 	blueskyPluginID          = SourceBluesky
 	blueskyPluginName        = "Bluesky"
-	blueskyPluginDescription = "Search public posts on Bluesky via the AT Protocol AppView. No auth required for public search. AtprotoURI is the canonical dedup key (matches MetaKeyAtprotoURI). Tagged public-research-infrastructure for eu_strict opt-in admissibility."
+	blueskyPluginDescription = "Search public posts on Bluesky via the AT Protocol AppView. No auth required for public search. AtprotoURI is the canonical dedup key (matches MetaKeyAtprotoURI). US-hosted; blocked under eu_strict."
 
 	blueskyDefaultBaseURL = "https://api.bsky.app"
 	blueskySearchPath     = "/xrpc/app.bsky.feed.searchPosts"
@@ -156,15 +156,8 @@ func (p *BlueskyPlugin) Capabilities() SourceCapabilities {
 	}
 }
 
-// Residency — public-research-infrastructure. Admissible under eu_strict
-// only when the operator opts in to public-research-infrastructure.
-func (*BlueskyPlugin) Residency() ResidencyTag {
-	return ResidencyTag{
-		Region:         RegionPublicResearch,
-		DPAStatus:      DPANotApplicable,
-		LastVerifiedAt: residencyVerifiedAt,
-	}
-}
+// Residency reports the source's row in sourceResidency (rtv.plugin_residency.go).
+func (*BlueskyPlugin) Residency() ResidencyTag { return residencyOf(SourceBluesky) }
 
 // Initialize wires the plugin from PluginConfig.
 func (p *BlueskyPlugin) Initialize(_ context.Context, cfg PluginConfig) error {

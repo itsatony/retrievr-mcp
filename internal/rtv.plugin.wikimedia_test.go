@@ -48,15 +48,6 @@ func TestWikimedia_Capabilities(t *testing.T) {
 	assert.Contains(t, caps.Kinds, KindImage)
 }
 
-func TestWikimedia_Residency_IsPublicResearch(t *testing.T) {
-	t.Parallel()
-	p := &WikimediaPlugin{}
-	tag := p.Residency()
-	assert.Equal(t, RegionPublicResearch, tag.Region)
-	assert.True(t, tag.Region.IsPublicResearch(),
-		"Wikimedia must tag as public-research-infrastructure for eu_strict opt-in admissibility")
-}
-
 func TestWikimedia_Search_HappyPath_LicenseFirstClass(t *testing.T) {
 	t.Parallel()
 	pages := map[string]wikimediaPage{

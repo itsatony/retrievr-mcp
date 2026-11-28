@@ -62,7 +62,7 @@ import (
 const (
 	dataciteePluginID          = SourceDataCite
 	dataciteePluginName        = "DataCite"
-	dataciteePluginDescription = "Search DataCite (api.datacite.org) — DOI registry specialized in research datasets, software, and outputs. Complements CrossRef's publication-DOI focus. Free, no auth required. EU-hosted (Hannover, DE)."
+	dataciteePluginDescription = "Search DataCite (api.datacite.org) — DOI registry specialized in research datasets, software, and outputs. Complements CrossRef's publication-DOI focus. Free, no auth required. Based in Hannover, DE; residency unknown, blocked under eu_strict."
 
 	dataciteDefaultBaseURL = "https://api.datacite.org"
 	dataciteSearchPath     = "/dois"

@@ -30,14 +30,6 @@ func TestWikipedia_IdentityAndCapabilities(t *testing.T) {
 	assert.True(t, caps.SupportsFullText)
 }
 
-func TestWikipedia_Residency_PublicResearch(t *testing.T) {
-	t.Parallel()
-	tag := (&WikipediaPlugin{}).Residency()
-	assert.Equal(t, RegionPublicResearch, tag.Region)
-	assert.True(t, tag.Region.IsPublicResearch())
-	assert.False(t, tag.Region.IsEU())
-}
-
 func TestWikipedia_HitToPublication_StripsHTMLSnippets(t *testing.T) {
 	t.Parallel()
 	hit := wikipediaSearchHit{

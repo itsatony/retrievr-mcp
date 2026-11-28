@@ -147,14 +147,8 @@ func (p *WikipediaPlugin) Capabilities() SourceCapabilities {
 	}
 }
 
-// Residency — public-research-infrastructure tier.
-func (*WikipediaPlugin) Residency() ResidencyTag {
-	return ResidencyTag{
-		Region:         RegionPublicResearch,
-		DPAStatus:      DPANotApplicable,
-		LastVerifiedAt: residencyVerifiedAt,
-	}
-}
+// Residency reports the source's row in sourceResidency (rtv.plugin_residency.go).
+func (*WikipediaPlugin) Residency() ResidencyTag { return residencyOf(SourceWikipedia) }
 
 // Initialize.
 func (p *WikipediaPlugin) Initialize(_ context.Context, cfg PluginConfig) error {

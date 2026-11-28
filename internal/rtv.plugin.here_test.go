@@ -40,13 +40,6 @@ func TestHERE_Capabilities(t *testing.T) {
 	assert.True(t, caps.SupportsLanguageFilter)
 }
 
-func TestHERE_Residency(t *testing.T) {
-	t.Parallel()
-	p := &HEREPlugin{}
-	tag := p.Residency()
-	assert.Equal(t, RegionEU, tag.Region)
-}
-
 func TestHERE_Search_MissingCredential(t *testing.T) {
 	t.Parallel()
 	p := newHERETestPlugin(t, "http://unused", "")

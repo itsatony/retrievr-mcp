@@ -232,14 +232,8 @@ func (p *BravePlugin) Capabilities() SourceCapabilities {
 	}
 }
 
-// Residency — US-resident.
-func (*BravePlugin) Residency() ResidencyTag {
-	return ResidencyTag{
-		Region:         RegionUS,
-		DPAStatus:      DPAUnknown,
-		LastVerifiedAt: residencyVerifiedAt,
-	}
-}
+// Residency reports the source's row in sourceResidency (rtv.plugin_residency.go).
+func (*BravePlugin) Residency() ResidencyTag { return residencyOf(SourceBrave) }
 
 // Initialize wires the plugin from PluginConfig. Uses NewEgressClient
 // (Hook #4) for outbound HTTP hygiene.

@@ -60,7 +60,7 @@ import (
 const (
 	openaire_PluginID          = SourceOpenAIRE
 	openaire_PluginName        = "OpenAIRE"
-	openaire_PluginDescription = "Search OpenAIRE (EU, Greece) — EU-funded research aggregator with publications, datasets, software, and project outputs across 50+ European countries. Returns DOIs for cross-source dedup. Free; optional public-data token via PluginConfig.APIKey or per-call credentials.openaire."
+	openaire_PluginDescription = "Search OpenAIRE (Athena RIC, Greece) — EU-funded research aggregator with publications, datasets, software, and project outputs across 50+ European countries. Returns DOIs for cross-source dedup. Free; optional public-data token via PluginConfig.APIKey or per-call credentials.openaire."
 
 	openaire_DefaultBaseURL = "https://api.openaire.eu/graph/v1"
 	openaire_SearchPath     = "/researchProducts"

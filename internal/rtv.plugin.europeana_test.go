@@ -55,15 +55,6 @@ func TestEuropeana_Capabilities(t *testing.T) {
 	assert.Contains(t, caps.Kinds, KindImage)
 }
 
-func TestEuropeana_Residency_IsEU_DPASigned(t *testing.T) {
-	t.Parallel()
-	p := &EuropeanaPlugin{}
-	tag := p.Residency()
-	assert.Equal(t, RegionEU, tag.Region)
-	assert.True(t, tag.Region.IsEU(), "Europeana must be admissible under eu_strict")
-	assert.Equal(t, DPASigned, tag.DPAStatus)
-}
-
 func TestEuropeana_Search_HappyPath(t *testing.T) {
 	t.Parallel()
 	items := []europeanaItem{

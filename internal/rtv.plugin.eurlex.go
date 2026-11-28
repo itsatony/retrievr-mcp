@@ -38,7 +38,7 @@ import (
 const (
 	eurLexPluginID          = SourceEURLex
 	eurLexPluginName        = "EUR-Lex"
-	eurLexPluginDescription = "Search EUR-Lex (EU regulations, directives, decisions, CJEU case law) via the public HTML search page. Free, no auth. CELEX identifier serves as the dedup citation code. EU-resident (Luxembourg). Emits paper-typed results with Result.Kind = KindLaw."
+	eurLexPluginDescription = "Search EUR-Lex (EU regulations, directives, decisions, CJEU case law) via the public HTML search page. Free, no auth. CELEX identifier serves as the dedup citation code. Based in Luxembourg; residency unknown, blocked under eu_strict. Emits paper-typed results with Result.Kind = KindLaw."
 
 	eurLexDefaultBaseURL = "https://eur-lex.europa.eu"
 	eurLexSearchPath     = "/search.html"

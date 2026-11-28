@@ -128,14 +128,8 @@ func (p *UnpaywallPlugin) Capabilities() SourceCapabilities {
 	}
 }
 
-// Residency — public-research-infrastructure.
-func (*UnpaywallPlugin) Residency() ResidencyTag {
-	return ResidencyTag{
-		Region:         RegionPublicResearch,
-		DPAStatus:      DPANotApplicable,
-		LastVerifiedAt: residencyVerifiedAt,
-	}
-}
+// Residency reports the source's row in sourceResidency (rtv.plugin_residency.go).
+func (*UnpaywallPlugin) Residency() ResidencyTag { return residencyOf(SourceUnpaywall) }
 
 // Initialize.
 func (p *UnpaywallPlugin) Initialize(_ context.Context, cfg PluginConfig) error {

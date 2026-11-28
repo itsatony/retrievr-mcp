@@ -48,13 +48,6 @@ func TestDataCite_Capabilities(t *testing.T) {
 	assert.Contains(t, caps.Kinds, KindDataset)
 }
 
-func TestDataCite_Residency(t *testing.T) {
-	t.Parallel()
-	p := &DataCitePlugin{}
-	tag := p.Residency()
-	assert.Equal(t, RegionEU, tag.Region)
-}
-
 func TestDataCite_Search_HappyPath(t *testing.T) {
 	t.Parallel()
 	records := []dataciteRecord{{

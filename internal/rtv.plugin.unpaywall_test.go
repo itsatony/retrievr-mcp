@@ -35,13 +35,6 @@ func TestUnpaywall_IdentityAndCapabilities(t *testing.T) {
 	assert.True(t, caps.SupportsOpenAccessFilter)
 }
 
-func TestUnpaywall_Residency_PublicResearch(t *testing.T) {
-	t.Parallel()
-	tag := (&UnpaywallPlugin{}).Residency()
-	assert.Equal(t, RegionPublicResearch, tag.Region)
-	assert.True(t, tag.Region.IsPublicResearch())
-}
-
 func TestUnpaywall_Search_AlwaysEmpty(t *testing.T) {
 	t.Parallel()
 	p := newUnpaywallTestPlugin(t, "http://unused", "test@example.com")

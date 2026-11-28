@@ -189,14 +189,8 @@ func (p *ExaPlugin) Capabilities() SourceCapabilities {
 	}
 }
 
-// Residency — Exa is US-resident. Blocked under eu_strict.
-func (*ExaPlugin) Residency() ResidencyTag {
-	return ResidencyTag{
-		Region:         RegionUS,
-		DPAStatus:      DPAUnknown,
-		LastVerifiedAt: residencyVerifiedAt,
-	}
-}
+// Residency reports the source's row in sourceResidency (rtv.plugin_residency.go).
+func (*ExaPlugin) Residency() ResidencyTag { return residencyOf(SourceExa) }
 
 // Initialize wires the plugin from PluginConfig. Cycle-2 Wave-1 plugins use
 // NewEgressClient (Hook #4) by default rather than a vanilla *http.Client.

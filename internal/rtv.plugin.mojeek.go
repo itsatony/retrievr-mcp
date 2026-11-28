@@ -40,7 +40,7 @@ import (
 const (
 	mojeekPluginID          = SourceMojeek
 	mojeekPluginName        = "Mojeek"
-	mojeekPluginDescription = "Search Mojeek (mojeek.com) — independent UK-based web index. Free dev tier (~1k/mo); paid above. UK-adequacy residency. Per-call credential: mojeek."
+	mojeekPluginDescription = "Search Mojeek (mojeek.com) — independent UK-based web index. Free dev tier (~1k/mo); paid above. Residency unknown; blocked under eu_strict. Per-call credential: mojeek."
 
 	mojeekDefaultBaseURL = "https://api.mojeek.com"
 	mojeekSearchPath     = "/search"

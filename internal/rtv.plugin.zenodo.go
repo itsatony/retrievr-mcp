@@ -64,7 +64,7 @@ import (
 const (
 	zenodoPluginID          = SourceZenodo
 	zenodoPluginName        = "Zenodo"
-	zenodoPluginDescription = "Search Zenodo (CERN-hosted, EU) for open-access papers, datasets, software, and other research outputs. Returns DOIs for cross-source dedup with arXiv/CrossRef/OpenAlex. Free, no auth required. Filters: resource_type (categories), publication_date range."
+	zenodoPluginDescription = "Search Zenodo (CERN, Geneva) for open-access papers, datasets, software, and other research outputs. Returns DOIs for cross-source dedup with arXiv/CrossRef/OpenAlex. Free, no auth required. Filters: resource_type (categories), publication_date range."
 
 	zenodoDefaultBaseURL = "https://zenodo.org"
 	zenodoSearchPath     = "/api/records"

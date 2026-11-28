@@ -51,14 +51,6 @@ func TestPhoton_Capabilities(t *testing.T) {
 	assert.Equal(t, photonMaxLimitCap, caps.MaxResultsPerQuery)
 }
 
-func TestPhoton_Residency_IsEU_AdmissibleUnderEUStrict(t *testing.T) {
-	t.Parallel()
-	p := &PhotonPlugin{}
-	tag := p.Residency()
-	assert.Equal(t, RegionEU, tag.Region)
-	assert.True(t, tag.Region.IsEU(), "Photon must be admissible under eu_strict")
-}
-
 func TestPhoton_Search_HappyPath(t *testing.T) {
 	t.Parallel()
 	features := []photonFeature{

@@ -38,7 +38,7 @@ import (
 const (
 	tomtomPluginID          = SourceTomTom
 	tomtomPluginName        = "TomTom Search"
-	tomtomPluginDescription = "Commercial EU-resident place search by TomTom (Amsterdam, NL). Strong POI coverage, 2,500 free requests/day. EU-resident; admissible under eu_strict."
+	tomtomPluginDescription = "Commercial place search by TomTom (Amsterdam, NL). Strong POI coverage, 2,500 free requests/day. Residency unknown; blocked under eu_strict."
 
 	tomtomDefaultBaseURL    = "https://api.tomtom.com"
 	tomtomSearchPathPrefix  = "/search/2/search/"
@@ -205,14 +205,8 @@ func (p *TomTomPlugin) Capabilities() SourceCapabilities {
 	}
 }
 
-// Residency — EU (Amsterdam, NL).
-func (*TomTomPlugin) Residency() ResidencyTag {
-	return ResidencyTag{
-		Region:         RegionEU,
-		DPAStatus:      DPASigned,
-		LastVerifiedAt: residencyVerifiedAt,
-	}
-}
+// Residency reports the source's row in sourceResidency (rtv.plugin_residency.go).
+func (*TomTomPlugin) Residency() ResidencyTag { return residencyOf(SourceTomTom) }
 
 // Initialize wires the plugin from PluginConfig.
 func (p *TomTomPlugin) Initialize(_ context.Context, cfg PluginConfig) error {

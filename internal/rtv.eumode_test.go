@@ -52,6 +52,7 @@ func TestEUMode_Hook1_PluginResidencyTagsAccessible(t *testing.T) {
 		SourceDBLP:      &DBLPPlugin{},
 		SourceEuropePMC: &EuropePMCPlugin{},
 		SourceADS:       &ADSPlugin{},
+		SourceLinkup:    &LinkupPlugin{},
 	}
 
 	cases := []struct {
@@ -60,10 +61,12 @@ func TestEUMode_Hook1_PluginResidencyTagsAccessible(t *testing.T) {
 		isEU        bool
 		isPublicRes bool
 	}{
-		{SourceArXiv, RegionPublicResearch, false, true},
-		{SourceDBLP, RegionEU, true, false},
-		{SourceEuropePMC, RegionUKAdequacy, true, false},
+		// v2.30.0, owner ruling 2026-11-28: linkup is the only EU source.
+		{SourceArXiv, RegionUS, false, false},
+		{SourceDBLP, RegionUnknown, false, false},
+		{SourceEuropePMC, RegionUnknown, false, false},
 		{SourceADS, RegionUS, false, false},
+		{SourceLinkup, RegionEU, true, false},
 	}
 	for _, c := range cases {
 		t.Run(c.id, func(t *testing.T) {

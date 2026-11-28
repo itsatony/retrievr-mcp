@@ -148,14 +148,8 @@ func (p *FirecrawlPlugin) Capabilities() SourceCapabilities {
 	}
 }
 
-// Residency — US-resident.
-func (*FirecrawlPlugin) Residency() ResidencyTag {
-	return ResidencyTag{
-		Region:         RegionUS,
-		DPAStatus:      DPAUnknown,
-		LastVerifiedAt: residencyVerifiedAt,
-	}
-}
+// Residency reports the source's row in sourceResidency (rtv.plugin_residency.go).
+func (*FirecrawlPlugin) Residency() ResidencyTag { return residencyOf(SourceFirecrawl) }
 
 // Initialize wires the plugin from PluginConfig.
 func (p *FirecrawlPlugin) Initialize(_ context.Context, cfg PluginConfig) error {

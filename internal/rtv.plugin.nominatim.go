@@ -30,13 +30,14 @@ import (
 //     [{ place_id, licence, osm_type, osm_id, boundingbox, lat, lon,
 //        display_name, class, type, importance, address: { ... } }]
 //
-// Residency: UK (OSMF, UK-adequacy under EU GDPR). Admissible under eu_strict.
+// Residency: per sourceResidency (rtv.plugin_residency.go) — not EU since
+// v2.30.0 (owner ruling 2026-11-28: linkup is the only EU source).
 // ---------------------------------------------------------------------------
 
 const (
 	nominatimPluginID          = SourceNominatim
 	nominatimPluginName        = "Nominatim (OSM)"
-	nominatimPluginDescription = "OpenStreetMap reference geocoder. Comprehensive global coverage. STRICT policy: 1 req/s hard cap on the public endpoint; self-host for higher volume. UK-adequacy residency; admissible under eu_strict."
+	nominatimPluginDescription = "OpenStreetMap reference geocoder. Comprehensive global coverage. STRICT policy: 1 req/s hard cap on the public endpoint; self-host for higher volume. Residency unknown; blocked under eu_strict."
 
 	nominatimDefaultBaseURL = "https://nominatim.openstreetmap.org"
 	nominatimSearchPath     = "/search"
@@ -169,14 +170,8 @@ func (p *NominatimPlugin) Capabilities() SourceCapabilities {
 	}
 }
 
-// Residency — UK (OSMF), UK-adequacy. Admissible under eu_strict.
-func (*NominatimPlugin) Residency() ResidencyTag {
-	return ResidencyTag{
-		Region:         RegionUKAdequacy,
-		DPAStatus:      DPANotApplicable,
-		LastVerifiedAt: residencyVerifiedAt,
-	}
-}
+// Residency reports the source's row in sourceResidency (rtv.plugin_residency.go).
+func (*NominatimPlugin) Residency() ResidencyTag { return residencyOf(SourceNominatim) }
 
 // Initialize wires the plugin from PluginConfig.
 //

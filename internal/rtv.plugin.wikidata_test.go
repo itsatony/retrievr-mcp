@@ -40,13 +40,6 @@ func TestWikidata_Capabilities(t *testing.T) {
 	assert.False(t, caps.SupportsDateFilter)
 }
 
-func TestWikidata_Residency(t *testing.T) {
-	t.Parallel()
-	p := &WikidataPlugin{}
-	tag := p.Residency()
-	assert.Equal(t, RegionPublicResearch, tag.Region)
-}
-
 func TestWikidata_Search_HappyPath(t *testing.T) {
 	t.Parallel()
 	hits := []wikidataSearchHit{{

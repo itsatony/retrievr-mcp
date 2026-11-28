@@ -32,13 +32,14 @@ import (
 //                                  street, housenumber, postcode, type,
 //                                  extent } }] }
 //
-// Residency: EU (Komoot, Berlin DE). Admissible under eu_strict.
+// Residency: per sourceResidency (rtv.plugin_residency.go) — not EU since
+// v2.30.0 (owner ruling 2026-11-28: linkup is the only EU source).
 // ---------------------------------------------------------------------------
 
 const (
 	photonPluginID          = SourcePhoton
 	photonPluginName        = "Photon (Komoot)"
-	photonPluginDescription = "OpenStreetMap-based geocoder by Komoot (Berlin, DE). Search-as-you-type tolerant, typo-correcting. Apache 2.0 OSS — public endpoint or self-host. EU-resident; admissible under eu_strict."
+	photonPluginDescription = "OpenStreetMap-based geocoder by Komoot (Berlin, DE). Search-as-you-type tolerant, typo-correcting. Apache 2.0 OSS — public endpoint or self-host. Residency unknown; blocked under eu_strict."
 
 	photonDefaultBaseURL = "https://photon.komoot.io"
 	photonSearchPath     = "/api"
@@ -162,16 +163,8 @@ func (p *PhotonPlugin) Capabilities() SourceCapabilities {
 	}
 }
 
-// Residency — EU (Komoot, Berlin DE). Self-hosted instances stay EU when
-// run on EU infra; the residency tag here describes the default public
-// endpoint operator and is the input to the eu_strict admission gate.
-func (*PhotonPlugin) Residency() ResidencyTag {
-	return ResidencyTag{
-		Region:         RegionEU,
-		DPAStatus:      DPANotApplicable, // OSS endpoint; no personal data processed beyond IP for rate limiting
-		LastVerifiedAt: residencyVerifiedAt,
-	}
-}
+// Residency reports the source's row in sourceResidency (rtv.plugin_residency.go).
+func (*PhotonPlugin) Residency() ResidencyTag { return residencyOf(SourcePhoton) }
 
 // Initialize wires the plugin from PluginConfig.
 func (p *PhotonPlugin) Initialize(_ context.Context, cfg PluginConfig) error {

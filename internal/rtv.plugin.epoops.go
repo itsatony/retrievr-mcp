@@ -49,7 +49,7 @@ import (
 const (
 	epoopsPluginID          = SourceEPOOPS
 	epoopsPluginName        = "EPO OPS"
-	epoopsPluginDescription = "Search the European Patent Office Open Patent Services (ops.epo.org). Free with registration (OAuth2 client_credentials). Returns worldwide patent publication references (EP, WO, US, JP, ...). Cross-source dedup keyed on publication number. EU-resident."
+	epoopsPluginDescription = "Search the European Patent Office Open Patent Services (ops.epo.org). Free with registration (OAuth2 client_credentials). Returns worldwide patent publication references (EP, WO, US, JP, ...). Cross-source dedup keyed on publication number. Residency unknown; blocked under eu_strict."
 
 	epoopsDefaultBaseURL = "https://ops.epo.org/3.2"
 	epoopsTokenPath      = "/auth/accesstoken"

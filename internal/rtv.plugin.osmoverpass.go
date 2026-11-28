@@ -49,7 +49,7 @@ import (
 const (
 	osmOverpassPluginID          = SourceOSMOverpass
 	osmOverpassPluginName        = "OSM Overpass"
-	osmOverpassPluginDescription = "Query OpenStreetMap via the Overpass API. Free, no auth required. Default query is a name regex over nodes/ways/relations; pass raw Overpass QL beginning with '[out:' via filters.categories[0] for full control. EU-hosted by default (overpass-api.de Heidelberg mirror)."
+	osmOverpassPluginDescription = "Query OpenStreetMap via the Overpass API. Free, no auth required. Default query is a name regex over nodes/ways/relations; pass raw Overpass QL beginning with '[out:' via filters.categories[0] for full control. Residency unknown; blocked under eu_strict."
 
 	osmOverpassDefaultBaseURL  = "https://overpass-api.de"
 	osmOverpassInterpreterPath = "/api/interpreter"

@@ -15,7 +15,7 @@ import (
 // ---------------------------------------------------------------------------
 // TomTom Search API place-search provider — v3 cycle 3 / v2.4.0.
 //
-// EU-resident commercial provider (Amsterdam, NL) with strong POI coverage.
+// Commercial provider (Amsterdam, NL) with strong POI coverage.
 // Free tier: 2,500 requests/day. Paid: ~$0.75/1k beyond.
 //
 // API: GET https://api.tomtom.com/search/2/search/<query>.json
@@ -31,14 +31,14 @@ import (
 //                           viewport: { topLeftPoint, btmRightPoint },
 //                           poi: { name, categories, classifications } }] }
 //
-// Residency: EU (TomTom International BV, Amsterdam NL). Signed DPA on
-// enterprise contracts; covered-by-SCC otherwise. Admissible under eu_strict.
+// Residency: per sourceResidency (rtv.plugin_residency.go) — not EU since
+// v2.30.0 (owner ruling 2026-11-28: linkup is the only EU source).
 // ---------------------------------------------------------------------------
 
 const (
 	tomtomPluginID          = SourceTomTom
 	tomtomPluginName        = "TomTom Search"
-	tomtomPluginDescription = "Commercial EU-resident place search by TomTom (Amsterdam, NL). Strong POI coverage, 2,500 free requests/day. EU-resident; admissible under eu_strict."
+	tomtomPluginDescription = "Commercial place search by TomTom (Amsterdam, NL). Strong POI coverage, 2,500 free requests/day. Residency unknown; blocked under eu_strict."
 
 	tomtomDefaultBaseURL    = "https://api.tomtom.com"
 	tomtomSearchPathPrefix  = "/search/2/search/"
@@ -205,14 +205,8 @@ func (p *TomTomPlugin) Capabilities() SourceCapabilities {
 	}
 }
 
-// Residency — EU (Amsterdam, NL).
-func (*TomTomPlugin) Residency() ResidencyTag {
-	return ResidencyTag{
-		Region:         RegionEU,
-		DPAStatus:      DPASigned,
-		LastVerifiedAt: residencyVerifiedAt,
-	}
-}
+// Residency reports the source's row in sourceResidency (rtv.plugin_residency.go).
+func (*TomTomPlugin) Residency() ResidencyTag { return residencyOf(SourceTomTom) }
 
 // Initialize wires the plugin from PluginConfig.
 func (p *TomTomPlugin) Initialize(_ context.Context, cfg PluginConfig) error {

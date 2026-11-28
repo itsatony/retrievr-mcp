@@ -27,9 +27,8 @@ import (
 // Cycle 3 generalizes this into a typed Enrichment interface that other
 // providers (Firecrawl scrape, future re-rankers) plug into.
 //
-// Residency: public-research-infrastructure (OurResearch, US — bibliographic
-// public-good metadata only). Admitted under eu_strict only with the
-// IncludePublicResearch opt-in.
+// Residency: per sourceResidency (rtv.plugin_residency.go) — not EU since
+// v2.30.0 (owner ruling 2026-11-28: linkup is the only EU source).
 // ---------------------------------------------------------------------------
 
 // Identity / config constants.
@@ -128,14 +127,8 @@ func (p *UnpaywallPlugin) Capabilities() SourceCapabilities {
 	}
 }
 
-// Residency — public-research-infrastructure.
-func (*UnpaywallPlugin) Residency() ResidencyTag {
-	return ResidencyTag{
-		Region:         RegionPublicResearch,
-		DPAStatus:      DPANotApplicable,
-		LastVerifiedAt: residencyVerifiedAt,
-	}
-}
+// Residency reports the source's row in sourceResidency (rtv.plugin_residency.go).
+func (*UnpaywallPlugin) Residency() ResidencyTag { return residencyOf(SourceUnpaywall) }
 
 // Initialize.
 func (p *UnpaywallPlugin) Initialize(_ context.Context, cfg PluginConfig) error {

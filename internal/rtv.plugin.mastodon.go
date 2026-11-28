@@ -33,17 +33,17 @@ import (
 // tenancy; the config Extra.default_instance + optional .additional_instances
 // will be wired in a later cycle if there's demand.
 //
-// Residency: operator-declared via PluginConfig.Extra["region"]. Default
-// is RegionEU because the spec recommends an EU instance default
-// (mastodon.social = Germany; mastodon.online = France). Operators
-// pointing at non-EU instances MUST set extra.region=US (or other) to
-// keep the EU-mode gate truthful.
+// Residency: unknown, whatever instance is configured (owner ruling
+// 2026-11-28 — linkup is the only EU search source). The former
+// Extra["region"] operator declaration is gone since v2.30.0: an operator's
+// claim about an instance is not a residency promise. An `extra.region` key
+// in an old config is ignored.
 // ---------------------------------------------------------------------------
 
 const (
 	mastodonPluginID          = SourceMastodon
 	mastodonPluginName        = "Mastodon"
-	mastodonPluginDescription = "Search public statuses (posts) on a configured Mastodon instance. Mastodon v4+ requires no auth for public-statuses search. Residency follows the configured instance — defaults to EU; operators using a non-EU instance must set extra.region accordingly."
+	mastodonPluginDescription = "Search public statuses (posts) on a configured Mastodon instance. Mastodon v4+ requires no auth for public-statuses search. Residency unknown whatever instance is configured; blocked under eu_strict."
 
 	mastodonDefaultInstance = "https://mastodon.social" // Germany-based default
 	mastodonSearchPath      = "/api/v2/search"
@@ -63,11 +63,6 @@ const (
 	mastodonQueryParamResolveN = "false"
 
 	mastodonCategoriesHint = "public statuses (posts) on a Mastodon instance — content is the post text (HTML-stripped); filters.language post-filters on Status.language with fail-open on missing metadata"
-)
-
-// Extra-key constants.
-const (
-	mastodonExtraRegion = "region" // EU | US | UK-adequacy | global | public-research-infrastructure | unknown
 )
 
 // ---------------------------------------------------------------------------
@@ -120,7 +115,6 @@ type mastodonMediaItem struct {
 // search endpoint. Thread-safe after Initialize.
 type MastodonPlugin struct {
 	baseURL    string
-	region     Region
 	httpClient *http.Client
 	enabled    bool
 	rateLimit  float64
@@ -183,26 +177,12 @@ func (p *MastodonPlugin) Capabilities() SourceCapabilities {
 	}
 }
 
-// Residency returns the operator-configured region. Mastodon's residency
-// is instance-dependent — there is no canonical Mastodon HQ — so the
-// plugin honors the operator's declaration.
-func (p *MastodonPlugin) Residency() ResidencyTag {
-	region := p.region
-	if region == "" {
-		region = RegionEU
-	}
-	return ResidencyTag{
-		Region:         region,
-		DPAStatus:      DPANotApplicable,
-		LastVerifiedAt: residencyVerifiedAt,
-	}
-}
+// Residency reports the source's row in sourceResidency (rtv.plugin_residency.go).
+func (*MastodonPlugin) Residency() ResidencyTag { return residencyOf(SourceMastodon) }
 
 // Initialize wires the plugin from PluginConfig.
 //
 // `BaseURL` selects the Mastodon instance (default `mastodon.social`).
-// `Extra.region` overrides the EU default — set it to "US" when running
-// against a non-EU instance so the EU-mode gate stays truthful.
 func (p *MastodonPlugin) Initialize(_ context.Context, cfg PluginConfig) error {
 	p.enabled = cfg.Enabled
 	p.rateLimit = cfg.RateLimit
@@ -215,9 +195,6 @@ func (p *MastodonPlugin) Initialize(_ context.Context, cfg PluginConfig) error {
 		p.baseURL = mastodonDefaultInstance
 	}
 	p.baseURL = strings.TrimRight(p.baseURL, "/")
-
-	regionStr := stringFromExtra(cfg.Extra, mastodonExtraRegion, string(RegionEU))
-	p.region = Region(regionStr)
 
 	timeout := cfg.Timeout.Duration
 	if timeout == 0 {

@@ -41,13 +41,6 @@ func TestMojeek_Capabilities(t *testing.T) {
 	assert.True(t, caps.SupportsDomainFilter)
 }
 
-func TestMojeek_Residency(t *testing.T) {
-	t.Parallel()
-	p := &MojeekPlugin{}
-	tag := p.Residency()
-	assert.Equal(t, RegionUKAdequacy, tag.Region)
-}
-
 func TestMojeek_Search_MissingCredential(t *testing.T) {
 	t.Parallel()
 	p := newMojeekTestPlugin(t, "http://unused", "")

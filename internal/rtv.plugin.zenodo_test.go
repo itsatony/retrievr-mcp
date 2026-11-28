@@ -50,13 +50,6 @@ func TestZenodo_Capabilities(t *testing.T) {
 	assert.Contains(t, caps.Kinds, KindDataset)
 }
 
-func TestZenodo_Residency(t *testing.T) {
-	t.Parallel()
-	p := &ZenodoPlugin{}
-	tag := p.Residency()
-	assert.Equal(t, RegionEU, tag.Region)
-}
-
 func TestZenodo_Search_HappyPath(t *testing.T) {
 	t.Parallel()
 	hits := []zenodoHit{{

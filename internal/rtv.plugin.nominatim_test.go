@@ -61,14 +61,6 @@ func TestNominatim_Capabilities(t *testing.T) {
 	assert.Contains(t, caps.Kinds, KindPlace)
 }
 
-func TestNominatim_Residency_IsUKAdequacy_AdmissibleUnderEUStrict(t *testing.T) {
-	t.Parallel()
-	p := &NominatimPlugin{}
-	tag := p.Residency()
-	assert.Equal(t, RegionUKAdequacy, tag.Region)
-	assert.True(t, tag.Region.IsEU(), "UK-adequacy must satisfy IsEU() under eu_strict")
-}
-
 // TestNominatim_PublicEndpointForces1RPS proves the 1 req/s OSMF policy
 // is non-negotiable when the operator uses the default public endpoint,
 // even if config tries to raise it.

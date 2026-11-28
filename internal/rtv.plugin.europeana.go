@@ -31,14 +31,14 @@ import (
 //
 // Auth: free API key required (Europeana developer portal). Pass via
 //       X-Retrievr-Cred-europeana per-call or sources.europeana.api_key.
-// Residency: EU (Europeana Foundation, The Hague NL). DPA signed.
-// Admissible under eu_strict.
+// Residency: per sourceResidency (rtv.plugin_residency.go) — not EU since
+// v2.30.0 (owner ruling 2026-11-28: linkup is the only EU source).
 // ---------------------------------------------------------------------------
 
 const (
 	europeanaPluginID          = SourceEuropeana
 	europeanaPluginName        = "Europeana"
-	europeanaPluginDescription = "50M+ EU cultural-heritage items from museums, libraries, and archives. Image subset surfaced via TYPE=IMAGE. License first-class (Europeana's Rights statements). EU-resident (The Hague, NL); admissible under eu_strict."
+	europeanaPluginDescription = "50M+ EU cultural-heritage items from museums, libraries, and archives. Image subset surfaced via TYPE=IMAGE. License first-class (Europeana's Rights statements). Based in The Hague, NL; residency unknown, blocked under eu_strict."
 
 	europeanaDefaultBaseURL = "https://api.europeana.eu"
 	europeanaSearchPath     = "/record/v2/search.json"
@@ -168,14 +168,8 @@ func (p *EuropeanaPlugin) Capabilities() SourceCapabilities {
 	}
 }
 
-// Residency — EU (The Hague, NL).
-func (*EuropeanaPlugin) Residency() ResidencyTag {
-	return ResidencyTag{
-		Region:         RegionEU,
-		DPAStatus:      DPASigned,
-		LastVerifiedAt: residencyVerifiedAt,
-	}
-}
+// Residency reports the source's row in sourceResidency (rtv.plugin_residency.go).
+func (*EuropeanaPlugin) Residency() ResidencyTag { return residencyOf(SourceEuropeana) }
 
 // Initialize wires the plugin from PluginConfig.
 func (p *EuropeanaPlugin) Initialize(_ context.Context, cfg PluginConfig) error {

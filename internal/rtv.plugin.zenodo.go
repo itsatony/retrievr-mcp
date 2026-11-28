@@ -58,13 +58,14 @@ import (
 // Free, no auth, public CERN-hosted infrastructure. Polite-pool guidance
 // is informal but honored: short user-agent, modest request rate.
 //
-// Residency: EU (CERN, Geneva — Swiss site honoring EU adequacy norms).
+// Residency: per sourceResidency (rtv.plugin_residency.go) — not EU since
+// v2.30.0 (owner ruling 2026-11-28: linkup is the only EU source).
 // ---------------------------------------------------------------------------
 
 const (
 	zenodoPluginID          = SourceZenodo
 	zenodoPluginName        = "Zenodo"
-	zenodoPluginDescription = "Search Zenodo (CERN-hosted, EU) for open-access papers, datasets, software, and other research outputs. Returns DOIs for cross-source dedup with arXiv/CrossRef/OpenAlex. Free, no auth required. Filters: resource_type (categories), publication_date range."
+	zenodoPluginDescription = "Search Zenodo (CERN, Geneva) for open-access papers, datasets, software, and other research outputs. Returns DOIs for cross-source dedup with arXiv/CrossRef/OpenAlex. Free, no auth required. Filters: resource_type (categories), publication_date range."
 
 	zenodoDefaultBaseURL = "https://zenodo.org"
 	zenodoSearchPath     = "/api/records"

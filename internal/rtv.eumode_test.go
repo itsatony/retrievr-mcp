@@ -52,6 +52,7 @@ func TestEUMode_Hook1_PluginResidencyTagsAccessible(t *testing.T) {
 		SourceDBLP:      &DBLPPlugin{},
 		SourceEuropePMC: &EuropePMCPlugin{},
 		SourceADS:       &ADSPlugin{},
+		SourceLinkup:    &LinkupPlugin{},
 	}
 
 	cases := []struct {
@@ -60,10 +61,12 @@ func TestEUMode_Hook1_PluginResidencyTagsAccessible(t *testing.T) {
 		isEU        bool
 		isPublicRes bool
 	}{
-		{SourceArXiv, RegionPublicResearch, false, true},
-		{SourceDBLP, RegionEU, true, false},
-		{SourceEuropePMC, RegionUKAdequacy, true, false},
+		// v2.30.0, owner ruling 2026-11-28: linkup is the only EU source.
+		{SourceArXiv, RegionUS, false, false},
+		{SourceDBLP, RegionUnknown, false, false},
+		{SourceEuropePMC, RegionUnknown, false, false},
 		{SourceADS, RegionUS, false, false},
+		{SourceLinkup, RegionEU, true, false},
 	}
 	for _, c := range cases {
 		t.Run(c.id, func(t *testing.T) {
@@ -350,4 +353,31 @@ func TestGenerateAuditRef_PrefixedAndUnique(t *testing.T) {
 	assert.True(t, strings.HasPrefix(a, auditRefPrefix))
 	assert.True(t, strings.HasPrefix(b, auditRefPrefix))
 	assert.NotEqual(t, a, b)
+}
+
+// TestEUMode_StrictPromotesTheGatedFallbackWhenThePrimaryRungGatesEmpty pins
+// v2.30.0's promotion: with linkup the only EU source, an intent whose primary
+// rung is wholly non-EU must search the EU sources of its fallback rung under
+// eu_strict — never answer an empty success for a search that never ran.
+// ⛔ Revert-check: remove the second promotion in Router.Search and this fails.
+func TestEUMode_StrictPromotesTheGatedFallbackWhenThePrimaryRungGatesEmpty(t *testing.T) {
+	t.Parallel()
+	plugins := map[string]SourcePlugin{
+		"unknownA": newEUPlugin("unknownA", RegionUnknown),
+		"usB":      newEUPlugin("usB", RegionUS),
+		"euC":      newEUPlugin("euC", RegionEU),
+	}
+	cfg := testRouterConfig()
+	cfg.DefaultSources = []string{"unknownA"}
+	cfg.Fallback = RouterFallbackConfig{
+		Chains:        map[string]FallbackChain{"web": {Primary: []string{"unknownA"}, Fallback: []string{"usB", "euC"}}},
+		IntentToChain: map[string]string{string(IntentQuickLookup): "web"},
+	}
+	r := NewRouter(cfg, plugins, nil, nil, testRateLimits(plugins), &CredentialResolver{}, nil, discardLogger(),
+		WithEUMode(EUModeStrict, false),
+	)
+	merged, err := r.Search(context.Background(), SearchParams{Query: "q", Limit: 5, Intent: IntentQuickLookup}, nil, nil)
+	require.NoError(t, err)
+	assert.Equal(t, []string{"euC"}, merged.SourcesQueried)
+	assert.NotEmpty(t, merged.Results)
 }

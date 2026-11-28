@@ -175,11 +175,11 @@ func DefaultFallbackConfig() RouterFallbackConfig {
 				Fallback: []string{SourceCrossRef, SourceS2, SourceArXiv, SourcePubMed, SourceCORE, SourceOpenAIRE, SourceZenodo},
 			},
 			// Fast web lookup — paid web search first, free fallback.
-			// Staan (EU index, EU hosting) leads the primary rung; like every
-			// keyed source it is dropped by filterRegistered until enabled.
+			// Linkup (the one EU source, v2.30.0) leads the primary rung; like
+			// every keyed source it is dropped by filterRegistered until enabled.
 			fallbackChainQuickLookup: {
-				Primary:  []string{SourceStaan, SourceKagi, SourceMojeek, SourceSerpAPI},
-				Fallback: []string{SourceBrave, SourceExa, SourceLinkup, SourceWikipedia},
+				Primary:  []string{SourceLinkup, SourceStaan, SourceKagi, SourceMojeek, SourceSerpAPI},
+				Fallback: []string{SourceBrave, SourceExa, SourceWikipedia},
 			},
 			// Code provenance — package registries first, then GitHub,
 			// then CS literature.
@@ -227,8 +227,8 @@ type RouterOption func(*Router)
 
 // WithEUMode configures the router's jurisdictional gate (Hook #2 of EU
 // mode). Empty mode is treated as off. includePublicResearch widens
-// eu_strict to admit public-research-infrastructure providers (ArXiv,
-// OpenAlex, Wikipedia, ...).
+// eu_strict to admit sources labelled public-research-infrastructure (none
+// since v2.30.0 — see sourceResidency).
 func WithEUMode(mode string, includePublicResearch bool) RouterOption {
 	return func(r *Router) {
 		r.euMode = mode
@@ -493,6 +493,15 @@ func (r *Router) Search(
 		fbGate := applyEUGate(fallbackList, r.plugins, r.euMode, r.euIncludePublicResearch)
 		fallbackList = fbGate.Admitted
 		euSkipped = append(euSkipped, fbGate.Skipped...)
+	}
+	// v2.30.0: PROMOTE THE GATED FALLBACK WHEN THE GATE EMPTIED THE PRIMARY RUNG — the
+	// same promotion as Step 1a, one step later. Since linkup became the only EU source
+	// (owner ruling 2026-11-28) every intent's primary rung can gate to nothing under
+	// eu_strict while linkup waits in its fallback; answering that with an empty success
+	// would read "we searched and found nothing" for a search that never ran.
+	if len(resolved) == 0 && len(fallbackList) > 0 {
+		resolved, fallbackList = fallbackList, nil
+		fallbackPromoted = true
 	}
 	if len(resolved) == 0 {
 		// Gate filtered everyone out — likely eu_strict with no EU sources

@@ -63,14 +63,6 @@ func TestEPOOPS_Capabilities(t *testing.T) {
 	assert.True(t, caps.SupportsCategoryFilter)
 }
 
-func TestEPOOPS_Residency(t *testing.T) {
-	t.Parallel()
-	p := &EPOOPSPlugin{}
-	tag := p.Residency()
-	assert.Equal(t, RegionEU, tag.Region)
-	assert.Equal(t, DPASigned, tag.DPAStatus)
-}
-
 func TestEPOOPS_Search_MissingCredential(t *testing.T) {
 	t.Parallel()
 	p := newEPOOPSTestPlugin(t, "http://unused", "")

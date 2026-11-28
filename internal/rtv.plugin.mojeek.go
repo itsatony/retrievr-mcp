@@ -34,13 +34,14 @@ import (
 // Free dev tier (~1k/mo); paid above. Mojeek runs its own index (UK
 // adequacy). Per-call credential: `mojeek`. Refuses to start without
 // a key.
-// Residency: UK adequacy (Mojeek Ltd, Crawley UK).
+// Residency: per sourceResidency (rtv.plugin_residency.go) — not EU since
+// v2.30.0 (owner ruling 2026-11-28: linkup is the only EU source).
 // ---------------------------------------------------------------------------
 
 const (
 	mojeekPluginID          = SourceMojeek
 	mojeekPluginName        = "Mojeek"
-	mojeekPluginDescription = "Search Mojeek (mojeek.com) — independent UK-based web index. Free dev tier (~1k/mo); paid above. UK-adequacy residency. Per-call credential: mojeek."
+	mojeekPluginDescription = "Search Mojeek (mojeek.com) — independent UK-based web index. Free dev tier (~1k/mo); paid above. Residency unknown; blocked under eu_strict. Per-call credential: mojeek."
 
 	mojeekDefaultBaseURL = "https://api.mojeek.com"
 	mojeekSearchPath     = "/search"

@@ -22,15 +22,15 @@ import (
 //     { results: [ { type, name, url, content } ] }
 //
 // Residency: **EU** (Linkup SAS, France) with a signed DPA. Primary admit
-// in eu_strict mode and the headline EU-resident web provider. This is the
-// only Wave-1 provider not blocked by the eu_strict gate.
+// in eu_strict mode and, since v2.30.0 (owner ruling 2026-11-28), the ONLY
+// source labelled EU — the only one the eu_strict gate admits.
 // ---------------------------------------------------------------------------
 
 // Identity / config constants.
 const (
 	linkupPluginID          = SourceLinkup
 	linkupPluginName        = "Linkup"
-	linkupPluginDescription = "EU-resident web search (Linkup SAS, France) with signed DPA. Primary admit under eu_strict mode."
+	linkupPluginDescription = "EU web search (Linkup SAS, France) with signed DPA. The one EU-resident search source; admitted under eu_strict."
 
 	linkupDefaultBaseURL  = "https://api.linkup.so"
 	linkupSearchPath      = "/v1/search"
@@ -147,16 +147,8 @@ func (p *LinkupPlugin) Capabilities() SourceCapabilities {
 	}
 }
 
-// Residency — **EU-resident** (Linkup SAS, France) with signed DPA. The
-// only Wave-1 provider admitted under eu_strict.
-func (*LinkupPlugin) Residency() ResidencyTag {
-	return ResidencyTag{
-		Region:          RegionEU,
-		DPAStatus:       DPASigned,
-		SubprocessorURL: linkupSubprocessorURL,
-		LastVerifiedAt:  residencyVerifiedAt,
-	}
-}
+// Residency reports the source's row in sourceResidency (rtv.plugin_residency.go).
+func (*LinkupPlugin) Residency() ResidencyTag { return residencyOf(SourceLinkup) }
 
 // Initialize wires the plugin from PluginConfig.
 func (p *LinkupPlugin) Initialize(_ context.Context, cfg PluginConfig) error {

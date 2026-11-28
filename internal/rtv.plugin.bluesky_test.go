@@ -54,15 +54,6 @@ func TestBluesky_Capabilities(t *testing.T) {
 	assert.Equal(t, blueskyMaxLimitCap, caps.MaxResultsPerQuery)
 }
 
-func TestBluesky_Residency_IsPublicResearch(t *testing.T) {
-	t.Parallel()
-	p := &BlueskyPlugin{}
-	tag := p.Residency()
-	assert.Equal(t, RegionPublicResearch, tag.Region)
-	assert.True(t, tag.Region.IsPublicResearch(),
-		"Bluesky must tag as public-research-infrastructure for eu_strict opt-in admissibility")
-}
-
 func TestBluesky_Search_HappyPath(t *testing.T) {
 	t.Parallel()
 	posts := []blueskyPost{

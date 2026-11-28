@@ -41,13 +41,6 @@ func TestOSMOverpass_Capabilities(t *testing.T) {
 	assert.True(t, caps.SupportsCategoryFilter)
 }
 
-func TestOSMOverpass_Residency(t *testing.T) {
-	t.Parallel()
-	p := &OSMOverpassPlugin{}
-	tag := p.Residency()
-	assert.Equal(t, RegionEU, tag.Region)
-}
-
 func TestOSMOverpass_Search_DefaultQLNodes(t *testing.T) {
 	t.Parallel()
 	resp := overpassResponse{

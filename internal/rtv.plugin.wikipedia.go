@@ -22,9 +22,8 @@ import (
 // configured value (sources.wikipedia.user_agent in YAML) — failing to do
 // so triggers HTTP 403 from the Wikimedia rate limiter.
 //
-// Residency: public-research-infrastructure (WMF, US — but the data is a
-// public-good encyclopedia). Admitted under eu_strict only when the
-// IncludePublicResearch flag is set.
+// Residency: per sourceResidency (rtv.plugin_residency.go) — not EU since
+// v2.30.0 (owner ruling 2026-11-28: linkup is the only EU source).
 // ---------------------------------------------------------------------------
 
 // Identity / config constants.
@@ -147,14 +146,8 @@ func (p *WikipediaPlugin) Capabilities() SourceCapabilities {
 	}
 }
 
-// Residency — public-research-infrastructure tier.
-func (*WikipediaPlugin) Residency() ResidencyTag {
-	return ResidencyTag{
-		Region:         RegionPublicResearch,
-		DPAStatus:      DPANotApplicable,
-		LastVerifiedAt: residencyVerifiedAt,
-	}
-}
+// Residency reports the source's row in sourceResidency (rtv.plugin_residency.go).
+func (*WikipediaPlugin) Residency() ResidencyTag { return residencyOf(SourceWikipedia) }
 
 // Initialize.
 func (p *WikipediaPlugin) Initialize(_ context.Context, cfg PluginConfig) error {

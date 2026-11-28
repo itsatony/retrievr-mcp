@@ -111,16 +111,6 @@ func TestStaan_Capabilities(t *testing.T) {
 	assert.Equal(t, staanPageSize, caps.MaxResultsPerQuery)
 }
 
-func TestStaan_Residency_IsEUWithASignedDPA(t *testing.T) {
-	t.Parallel()
-	tag := (&StaanPlugin{}).Residency()
-	assert.Equal(t, RegionEU, tag.Region)
-	assert.True(t, tag.Region.IsEU(), "Staan must pass the eu_strict gate")
-	assert.Equal(t, DPASigned, tag.DPAStatus, "operator ruling 2026-10-19: DPA in place (vaik8s#1331)")
-	assert.Equal(t, staanSubprocessorURL, tag.SubprocessorURL)
-	assert.Equal(t, time.Date(2026, 10, 19, 0, 0, 0, 0, time.UTC), tag.LastVerifiedAt)
-}
-
 func TestStaan_Initialize_Defaults(t *testing.T) {
 	t.Parallel()
 	p := &StaanPlugin{}
@@ -515,7 +505,8 @@ func TestStaan_IsRegisteredAndCatalogued(t *testing.T) {
 	_, isStaan := f().(*StaanPlugin)
 	assert.True(t, isStaan)
 	assert.Equal(t, CategoryWeb, sourceCategories[SourceStaan])
-	assert.Equal(t, SourceStaan, DefaultFallbackConfig().Chains[fallbackChainQuickLookup].Primary[0])
+	assert.Equal(t, SourceLinkup, DefaultFallbackConfig().Chains[fallbackChainQuickLookup].Primary[0], "v2.30.0: linkup, the one EU source, leads quick_lookup")
+	assert.Contains(t, DefaultFallbackConfig().Chains[fallbackChainQuickLookup].Primary, SourceStaan)
 }
 
 // ---------------------------------------------------------------------------

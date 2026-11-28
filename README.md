@@ -7,10 +7,10 @@
 An MCP server **and** importable Go library that gives LLM agents unified access to academic papers, AI models, datasets, web pages, news, code repos, packages, patents, court decisions, regulations, encyclopedia articles, multimedia, social posts, places, podcasts, and structured facts. **62 source plugins** behind three tools (`rtv_search`, `rtv_get`, `rtv_list_sources`):
 
 - **v1 Scholarly** (10): ArXiv, PubMed, Semantic Scholar, OpenAlex, HuggingFace, Europe PMC, CrossRef, DBLP, NASA ADS, bioRxiv
-- **v2 Web / enrichment** (8): Exa, Brave, Linkup (**EU-resident**), Firecrawl, GitHub, Wikipedia, Unpaywall (enrichment), Perplexity
+- **v2 Web / enrichment** (8): Exa, Brave, Linkup (**the only EU-resident source**, v2.30.0), Firecrawl, GitHub, Wikipedia, Unpaywall (enrichment), Perplexity
 - **v3 Multimodal** (10): YouTube + Scrapingdog YouTube; Photon / TomTom / Nominatim (geo); Wikimedia / Europeana (images); Mastodon / Bluesky / Reddit (social)
 - **v5 Knowledge Commons** (19): StackExchange + HackerNews (Q&A); Zenodo / CORE / OpenAIRE (OA repositories); Wikidata / DataCite / ORCID (structured); npm / PyPI / crates / pkg.go.dev (packages); Google Patents / EPO OPS / CourtListener / EUR-Lex (patents + law); GDELT / IA Scholar / Wayback (archives)
-- **v2.29 EU web** (1): Staan (**EU index, EU-hosted**)
+- **v2.29 web** (1): Staan (European index; residency unknown since v2.30.0)
 - **v6 GeoExpansion + Premium** (14): Google Places / OSM Overpass / HERE (POI); Listen Notes / iTunes (podcasts); Dimensions / Lens (premium scholarly); Kagi / Mojeek / SerpAPI (paid web); Wolfram Alpha / Google KG (facts); NewsAPI / SerpAPI News (premium news)
 
 Paid plugins set `RequiresCredential=true` and refuse to start without a key — `rtv_list_sources` advertises `requires_key` and `free_tier` so agents can filter the catalog by reachability.
@@ -230,9 +230,9 @@ When every source fails, Go callers get an `*AllSourcesFailedError`;
 | Semantic Scholar | `s2` | paper | optional | citation graph, references |
 | OpenAlex | `openalex` | paper | optional | 250M+ works, open metadata |
 | HuggingFace | `huggingface` | model, dataset | optional | 1M+ models, 100K+ datasets |
-| Europe PMC | `europmc` | paper | none | 40M+ biomedical, full text (**EU-resident**) |
+| Europe PMC | `europmc` | paper | none | 40M+ biomedical, full text |
 | CrossRef | `crossref` | paper | none (polite pool with `mailto`) | 150M+ DOI metadata |
-| DBLP | `dblp` | paper | none | 7M+ CS publications (**EU-resident**) |
+| DBLP | `dblp` | paper | none | 7M+ CS publications |
 | NASA ADS | `ads` | paper | **required for use** | 16M+ astronomy/astrophysics |
 | bioRxiv | `biorxiv` | paper | none | preprints, **date-range search only** |
 
@@ -242,7 +242,7 @@ When every source fails, Go callers get an `*AllSourcesFailedError`;
 |--------|----|---------|-----|-------|
 | Exa | `exa` | web | **required** | neural + keyword web search |
 | Brave | `brave` | web, image | **required** | independent web index, image search |
-| Linkup | `linkup` | web | **required** | **EU-resident** web answers |
+| Linkup | `linkup` | web | **required** | web answers — **the only EU source** (owner ruling 2026-11-28) |
 | Firecrawl | `firecrawl` | web | **required** | markdown extraction from arbitrary URLs |
 | GitHub | `github` | code | **required** | repos + code, optional token raises 60→5000 req/h |
 | Wikipedia | `wikipedia` | encyclopedia | none | extract + summary |
@@ -300,7 +300,7 @@ When every source fails, Go callers get an `*AllSourcesFailedError`;
 | Dimensions | `dimensions` | paper | **required** | premium citation graph |
 | Lens.org | `lens` | paper, patent | **required** | premium scholarly + patents |
 | Kagi | `kagi` | web | **required** | premium ad-free search |
-| Mojeek | `mojeek` | web | **required** | **EU-resident** independent index |
+| Mojeek | `mojeek` | web | **required** | independent UK index |
 | SerpAPI | `serpapi` | web | **required** | Google SERP via SerpAPI |
 | Wolfram Alpha | `wolframalpha` | reference | **required** | computational facts |
 | Google KG | `kgapi` | reference | **required** | Knowledge Graph entity lookup |
@@ -311,7 +311,7 @@ When every source fails, Go callers get an `*AllSourcesFailedError`;
 
 | Source | ID | Content | Key | Notes |
 |--------|----|---------|-----|-------|
-| Staan | `staan` | web | **required** | **EU index, hosted on OVHcloud France**; DPA signed; 10 results/page, offset ≤ 30; leads the `quick_lookup` primary rung once enabled |
+| Staan | `staan` | web | **required** | European index (Paris); residency **unknown** since v2.30.0 (owner ruling 2026-11-28); 10 results/page, offset ≤ 30; second on the `quick_lookup` primary rung once enabled |
 
 Use `rtv_list_sources` for the runtime catalog (capabilities, residency, free-tier flag).
 

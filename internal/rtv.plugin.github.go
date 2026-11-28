@@ -153,14 +153,8 @@ func (p *GitHubPlugin) Capabilities() SourceCapabilities {
 	}
 }
 
-// Residency — US.
-func (*GitHubPlugin) Residency() ResidencyTag {
-	return ResidencyTag{
-		Region:         RegionUS,
-		DPAStatus:      DPAUnknown,
-		LastVerifiedAt: residencyVerifiedAt,
-	}
-}
+// Residency reports the source's row in sourceResidency (rtv.plugin_residency.go).
+func (*GitHubPlugin) Residency() ResidencyTag { return residencyOf(SourceGitHub) }
 
 // Initialize wires the plugin from PluginConfig.
 func (p *GitHubPlugin) Initialize(_ context.Context, cfg PluginConfig) error {

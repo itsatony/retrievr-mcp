@@ -242,7 +242,6 @@ sources:
     rate_limit: 5.0
     rate_limit_burst: 5
     extra:
-      region: "EU"               # MUST match the configured instance's actual residency: EU | US | UK-adequacy | global | unknown
 
   bluesky:
     enabled: false               # v3 cycle 5 (v2.6.0). Public AT Protocol search via the AppView. No auth.

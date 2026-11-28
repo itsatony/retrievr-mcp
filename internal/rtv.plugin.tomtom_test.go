@@ -60,15 +60,6 @@ func TestTomTom_Capabilities(t *testing.T) {
 	assert.True(t, caps.SupportsPagination)
 }
 
-func TestTomTom_Residency_IsEU_DPASigned(t *testing.T) {
-	t.Parallel()
-	p := &TomTomPlugin{}
-	tag := p.Residency()
-	assert.Equal(t, RegionEU, tag.Region)
-	assert.True(t, tag.Region.IsEU(), "TomTom must be admissible under eu_strict")
-	assert.Equal(t, DPASigned, tag.DPAStatus)
-}
-
 func TestTomTom_Search_HappyPath(t *testing.T) {
 	t.Parallel()
 	results := []tomtomResult{

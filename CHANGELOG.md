@@ -5,6 +5,50 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/),
 and this project adheres to [Semantic Versioning](https://semver.org/).
 
+## [2.30.0] - 2026-11-28
+
+Minor release. **Linkup is the only EU source.** Owner ruling 2026-11-28
+(binding): for search, Linkup is the only valid EU offering; every other
+source is US or unknown. Supersedes the 2026-10-19 operator ruling that Staan
+was EU (2.29.1).
+
+### Changed — residency, in ONE table
+
+- `sourceResidency` (`internal/rtv.plugin_residency.go`) is the one table of
+  every source's residency; every plugin's `Residency()` reads its row. A
+  source without a row is `unknown`.
+- `linkup` stays `EU` (signed DPA). Every other source is `US` (US-hosted
+  provider) or `unknown`: `core`, `crossref`, `datacite`, `dblp`, `epoops`,
+  `eurlex`, `europeana`, `europmc`, `here`, `lens`, `mastodon`, `mojeek`,
+  `nominatim`, `openaire`, `osmoverpass`, `photon`, `staan`, `tomtom`,
+  `zenodo` are `unknown`; `arxiv`, `bluesky`, `pubmed`, `s2`, `openalex`,
+  `unpaywall`, `wikidata`, `wikimedia`, `wikipedia` move from
+  `public-research-infrastructure` to `US`.
+- No source is `UK-adequacy`, `public-research-infrastructure` or `global`
+  any more, so `eu_strict` (with or without `IncludePublicResearch`) admits
+  `linkup` only, and `Region.IsEU()` is true for `linkup` only.
+- Mastodon's `extra.region` operator declaration is ignored: an operator's
+  claim about an instance is not a residency promise.
+- Source descriptions no longer claim "EU-resident" / "admissible under
+  eu_strict" for any source but linkup. `docs/source-catalogue.json`
+  regenerated; `residency_verified_at` is `2026-11-28` for every source.
+
+### Changed — `eu_strict` routing
+
+- Under `eu_strict`, an intent whose primary rung gates to nothing now
+  PROMOTES its gated fallback rung (it used to answer an empty success
+  without searching). `quick_lookup`'s default chain leads with `linkup`
+  (`linkup, staan, kagi, mojeek, serpapi` → `brave, exa, wikipedia`).
+- `IncludePublicResearch` / `include_public_research` admits nothing any more:
+  no source carries `public-research-infrastructure`.
+- The model-facing `rtv_search` text says eu_strict admits only EU-resident
+  sources (today: linkup).
+
+### Consumers
+
+- obol folds the web-search floor over the catalogue it compiles: it must
+  repin to 2.30.0 for the floor to see the new labels.
+
 ## [2.29.1] - 2026-10-19
 
 Patch release. Staan's residency metadata now records a signed DPA.

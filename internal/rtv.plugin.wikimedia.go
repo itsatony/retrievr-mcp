@@ -37,15 +37,14 @@ import (
 //
 // Auth: none. UA header recommended.
 // Residency: US-hosted (Wikimedia Foundation), but the data is openly-
-// licensed public infrastructure → tagged public-research-infrastructure
-// per `RegionPublicResearch`. Admissible under eu_strict ONLY when the
-// operator opts in to public-research-infrastructure inclusion.
+// licensed public infrastructure. Residency: US per sourceResidency since
+// v2.30.0; blocked under eu_strict.
 // ---------------------------------------------------------------------------
 
 const (
 	wikimediaPluginID          = SourceWikimedia
 	wikimediaPluginName        = "Wikimedia Commons"
-	wikimediaPluginDescription = "100M+ openly-licensed images, audio, and video on Wikimedia Commons. License (e.g. CC BY-SA) is first-class — Publication.License and ImageData.License are always populated for downstream-safe reuse. Tagged public-research-infrastructure (US-hosted but openly-licensed public infrastructure)."
+	wikimediaPluginDescription = "100M+ openly-licensed images, audio, and video on Wikimedia Commons. License (e.g. CC BY-SA) is first-class — Publication.License and ImageData.License are always populated for downstream-safe reuse. US-hosted; blocked under eu_strict."
 
 	wikimediaDefaultBaseURL = "https://commons.wikimedia.org"
 	wikimediaAPIPath        = "/w/api.php"
@@ -173,15 +172,8 @@ func (p *WikimediaPlugin) Capabilities() SourceCapabilities {
 	}
 }
 
-// Residency — public-research-infrastructure. Same admissibility tier as
-// ArXiv / OpenAlex — eu_strict + include_public_research opt-in.
-func (*WikimediaPlugin) Residency() ResidencyTag {
-	return ResidencyTag{
-		Region:         RegionPublicResearch,
-		DPAStatus:      DPANotApplicable,
-		LastVerifiedAt: residencyVerifiedAt,
-	}
-}
+// Residency reports the source's row in sourceResidency (rtv.plugin_residency.go).
+func (*WikimediaPlugin) Residency() ResidencyTag { return residencyOf(SourceWikimedia) }
 
 // Initialize wires the plugin from PluginConfig.
 func (p *WikimediaPlugin) Initialize(_ context.Context, cfg PluginConfig) error {

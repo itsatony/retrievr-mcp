@@ -277,14 +277,8 @@ func (p *YouTubePlugin) Capabilities() SourceCapabilities {
 	}
 }
 
-// Residency — US-resident (Google Cloud).
-func (*YouTubePlugin) Residency() ResidencyTag {
-	return ResidencyTag{
-		Region:         RegionUS,
-		DPAStatus:      DPACoveredBySCC,
-		LastVerifiedAt: residencyVerifiedAt,
-	}
-}
+// Residency reports the source's row in sourceResidency (rtv.plugin_residency.go).
+func (*YouTubePlugin) Residency() ResidencyTag { return residencyOf(SourceYouTube) }
 
 // Initialize wires the plugin from PluginConfig.
 func (p *YouTubePlugin) Initialize(_ context.Context, cfg PluginConfig) error {

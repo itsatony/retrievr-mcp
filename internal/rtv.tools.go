@@ -53,7 +53,7 @@ intent — declarative source selection (preferred over passing sources):
 
 filters — narrow the result set. See FieldDescFilters for the per-provider matrix.
 
-eu_mode — server-side only, not a tool argument. eu_strict admits only EU-resident sources plus the optional public-research-infrastructure tier.
+eu_mode — server-side only, not a tool argument. eu_strict admits only EU-resident sources (today: linkup).
 
 format / compat — response shape lives in rtv_get's format; rtv_search returns Result objects with a kind discriminator + per-kind data blocks. Always check result.kind before reading kind-specific fields (result.paper.{doi, citation_count, ...}, result.web.{site_name, ...}, result.code.{repo, stars, ...}, etc.). compat:"v1" is sunset and returns RTV_COMPAT_V1_SUNSET.
 

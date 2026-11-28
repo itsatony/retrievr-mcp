@@ -34,13 +34,13 @@ import (
 //                   "categories":[{"id":"...","name":"..."}] } ] }
 //
 // Free tier: 1000 transactions/day; paid above.
-// Per-call credential: `here`. EU-resident (Berlin).
+// Per-call credential: `here`. Residency unknown; blocked under eu_strict.
 // ---------------------------------------------------------------------------
 
 const (
 	herePluginID          = SourceHERE
 	herePluginName        = "HERE Geocoding"
-	herePluginDescription = "Search HERE Geocoding & Search (geocode.search.hereapi.com) for addresses, POIs, and administrative areas. Free 1000 transactions/day tier; paid above. EU-resident (Berlin). Requires API key (PluginConfig.APIKey or per-call credentials.here)."
+	herePluginDescription = "Search HERE Geocoding & Search (geocode.search.hereapi.com) for addresses, POIs, and administrative areas. Free 1000 transactions/day tier; paid above. Residency unknown; blocked under eu_strict. Requires API key (PluginConfig.APIKey or per-call credentials.here)."
 
 	hereDefaultBaseURL = "https://geocode.search.hereapi.com/v1"
 	hereGeocodePath    = "/geocode"

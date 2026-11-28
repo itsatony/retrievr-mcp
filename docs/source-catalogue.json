@@ -23,7 +23,7 @@
       "kinds": [],
       "region": "US",
       "dpa_status": "unknown",
-      "residency_verified_at": "2026-05-10",
+      "residency_verified_at": "2026-11-28",
       "requires_api_key": false,
       "accepts_credentials": true,
       "supports_get": true,
@@ -38,9 +38,9 @@
         "paper"
       ],
       "kinds": [],
-      "region": "public-research-infrastructure",
+      "region": "US",
       "dpa_status": "n/a",
-      "residency_verified_at": "2026-05-10",
+      "residency_verified_at": "2026-11-28",
       "requires_api_key": false,
       "accepts_credentials": false,
       "supports_get": true,
@@ -57,7 +57,7 @@
       "kinds": [],
       "region": "US",
       "dpa_status": "unknown",
-      "residency_verified_at": "2026-05-10",
+      "residency_verified_at": "2026-11-28",
       "requires_api_key": false,
       "accepts_credentials": false,
       "supports_get": true,
@@ -66,7 +66,7 @@
     {
       "id": "bluesky",
       "name": "Bluesky",
-      "description": "Search public posts on Bluesky via the AT Protocol AppView. No auth required for public search. AtprotoURI is the canonical dedup key (matches MetaKeyAtprotoURI). Tagged public-research-infrastructure for eu_strict opt-in admissibility.",
+      "description": "Search public posts on Bluesky via the AT Protocol AppView. No auth required for public search. AtprotoURI is the canonical dedup key (matches MetaKeyAtprotoURI). US-hosted; blocked under eu_strict.",
       "category": "social",
       "content_types": [
         "post"
@@ -74,9 +74,9 @@
       "kinds": [
         "post"
       ],
-      "region": "public-research-infrastructure",
+      "region": "US",
       "dpa_status": "n/a",
-      "residency_verified_at": "2026-05-10",
+      "residency_verified_at": "2026-11-28",
       "requires_api_key": false,
       "accepts_credentials": false,
       "supports_get": false,
@@ -101,7 +101,7 @@
       ],
       "region": "US",
       "dpa_status": "unknown",
-      "residency_verified_at": "2026-05-10",
+      "residency_verified_at": "2026-11-28",
       "requires_api_key": true,
       "accepts_credentials": true,
       "supports_get": false,
@@ -121,9 +121,9 @@
       "kinds": [
         "paper"
       ],
-      "region": "UK-adequacy",
+      "region": "unknown",
       "dpa_status": "n/a",
-      "residency_verified_at": "2026-05-10",
+      "residency_verified_at": "2026-11-28",
       "requires_api_key": false,
       "accepts_credentials": false,
       "supports_get": true,
@@ -145,7 +145,7 @@
       ],
       "region": "US",
       "dpa_status": "covered-by-scc",
-      "residency_verified_at": "2026-05-10",
+      "residency_verified_at": "2026-11-28",
       "requires_api_key": false,
       "accepts_credentials": false,
       "supports_get": false,
@@ -168,7 +168,7 @@
       ],
       "region": "US",
       "dpa_status": "unknown",
-      "residency_verified_at": "2026-05-10",
+      "residency_verified_at": "2026-11-28",
       "requires_api_key": false,
       "accepts_credentials": false,
       "supports_get": true,
@@ -186,9 +186,9 @@
         "paper"
       ],
       "kinds": [],
-      "region": "public-research-infrastructure",
+      "region": "unknown",
       "dpa_status": "n/a",
-      "residency_verified_at": "2026-05-10",
+      "residency_verified_at": "2026-11-28",
       "requires_api_key": false,
       "accepts_credentials": false,
       "supports_get": true,
@@ -197,7 +197,7 @@
     {
       "id": "datacite",
       "name": "DataCite",
-      "description": "Search DataCite (api.datacite.org) — DOI registry specialized in research datasets, software, and outputs. Complements CrossRef's publication-DOI focus. Free, no auth required. EU-hosted (Hannover, DE).",
+      "description": "Search DataCite (api.datacite.org) — DOI registry specialized in research datasets, software, and outputs. Complements CrossRef's publication-DOI focus. Free, no auth required. Based in Hannover, DE; residency unknown, blocked under eu_strict.",
       "category": "academic",
       "content_types": [
         "dataset",
@@ -207,9 +207,9 @@
         "dataset",
         "paper"
       ],
-      "region": "EU",
+      "region": "unknown",
       "dpa_status": "n/a",
-      "residency_verified_at": "2026-05-10",
+      "residency_verified_at": "2026-11-28",
       "requires_api_key": false,
       "accepts_credentials": false,
       "supports_get": true,
@@ -228,9 +228,9 @@
         "paper"
       ],
       "kinds": [],
-      "region": "EU",
+      "region": "unknown",
       "dpa_status": "n/a",
-      "residency_verified_at": "2026-05-10",
+      "residency_verified_at": "2026-11-28",
       "requires_api_key": false,
       "accepts_credentials": false,
       "supports_get": true,
@@ -249,7 +249,7 @@
       ],
       "region": "US",
       "dpa_status": "covered-by-scc",
-      "residency_verified_at": "2026-05-10",
+      "residency_verified_at": "2026-11-28",
       "requires_api_key": true,
       "accepts_credentials": true,
       "supports_get": false,
@@ -261,7 +261,7 @@
     {
       "id": "epoops",
       "name": "EPO OPS",
-      "description": "Search the European Patent Office Open Patent Services (ops.epo.org). Free with registration (OAuth2 client_credentials). Returns worldwide patent publication references (EP, WO, US, JP, ...). Cross-source dedup keyed on publication number. EU-resident.",
+      "description": "Search the European Patent Office Open Patent Services (ops.epo.org). Free with registration (OAuth2 client_credentials). Returns worldwide patent publication references (EP, WO, US, JP, ...). Cross-source dedup keyed on publication number. Residency unknown; blocked under eu_strict.",
       "category": "patents_law",
       "content_types": [
         "patent"
@@ -269,9 +269,9 @@
       "kinds": [
         "patent"
       ],
-      "region": "EU",
+      "region": "unknown",
       "dpa_status": "signed",
-      "residency_verified_at": "2026-05-10",
+      "residency_verified_at": "2026-11-28",
       "requires_api_key": true,
       "accepts_credentials": true,
       "supports_get": false,
@@ -283,7 +283,7 @@
     {
       "id": "eurlex",
       "name": "EUR-Lex",
-      "description": "Search EUR-Lex (EU regulations, directives, decisions, CJEU case law) via the public HTML search page. Free, no auth. CELEX identifier serves as the dedup citation code. EU-resident (Luxembourg). Emits paper-typed results with Result.Kind = KindLaw.",
+      "description": "Search EUR-Lex (EU regulations, directives, decisions, CJEU case law) via the public HTML search page. Free, no auth. CELEX identifier serves as the dedup citation code. Based in Luxembourg; residency unknown, blocked under eu_strict. Emits paper-typed results with Result.Kind = KindLaw.",
       "category": "patents_law",
       "content_types": [
         "paper"
@@ -291,9 +291,9 @@
       "kinds": [
         "law"
       ],
-      "region": "EU",
+      "region": "unknown",
       "dpa_status": "n/a",
-      "residency_verified_at": "2026-05-10",
+      "residency_verified_at": "2026-11-28",
       "requires_api_key": false,
       "accepts_credentials": false,
       "supports_get": false,
@@ -306,7 +306,7 @@
     {
       "id": "europeana",
       "name": "Europeana",
-      "description": "50M+ EU cultural-heritage items from museums, libraries, and archives. Image subset surfaced via TYPE=IMAGE. License first-class (Europeana's Rights statements). EU-resident (The Hague, NL); admissible under eu_strict.",
+      "description": "50M+ EU cultural-heritage items from museums, libraries, and archives. Image subset surfaced via TYPE=IMAGE. License first-class (Europeana's Rights statements). Based in The Hague, NL; residency unknown, blocked under eu_strict.",
       "category": "images",
       "content_types": [
         "image"
@@ -314,9 +314,9 @@
       "kinds": [
         "image"
       ],
-      "region": "EU",
+      "region": "unknown",
       "dpa_status": "signed",
-      "residency_verified_at": "2026-05-10",
+      "residency_verified_at": "2026-11-28",
       "requires_api_key": true,
       "accepts_credentials": true,
       "supports_get": false,
@@ -333,9 +333,9 @@
         "paper"
       ],
       "kinds": [],
-      "region": "UK-adequacy",
+      "region": "unknown",
       "dpa_status": "n/a",
-      "residency_verified_at": "2026-05-10",
+      "residency_verified_at": "2026-11-28",
       "requires_api_key": false,
       "accepts_credentials": false,
       "supports_get": true,
@@ -355,7 +355,7 @@
       ],
       "region": "US",
       "dpa_status": "unknown",
-      "residency_verified_at": "2026-05-10",
+      "residency_verified_at": "2026-11-28",
       "requires_api_key": true,
       "accepts_credentials": true,
       "supports_get": false,
@@ -377,7 +377,7 @@
       ],
       "region": "US",
       "dpa_status": "unknown",
-      "residency_verified_at": "2026-05-10",
+      "residency_verified_at": "2026-11-28",
       "requires_api_key": true,
       "accepts_credentials": true,
       "supports_get": false,
@@ -399,7 +399,7 @@
       ],
       "region": "US",
       "dpa_status": "covered-by-scc",
-      "residency_verified_at": "2026-05-10",
+      "residency_verified_at": "2026-11-28",
       "requires_api_key": false,
       "accepts_credentials": false,
       "supports_get": false,
@@ -421,7 +421,7 @@
       ],
       "region": "US",
       "dpa_status": "unknown",
-      "residency_verified_at": "2026-05-10",
+      "residency_verified_at": "2026-11-28",
       "requires_api_key": false,
       "accepts_credentials": false,
       "supports_get": true,
@@ -442,7 +442,7 @@
       ],
       "region": "US",
       "dpa_status": "covered-by-scc",
-      "residency_verified_at": "2026-05-10",
+      "residency_verified_at": "2026-11-28",
       "requires_api_key": false,
       "accepts_credentials": false,
       "supports_get": false,
@@ -464,7 +464,7 @@
       ],
       "region": "US",
       "dpa_status": "covered-by-scc",
-      "residency_verified_at": "2026-05-10",
+      "residency_verified_at": "2026-11-28",
       "requires_api_key": true,
       "accepts_credentials": true,
       "supports_get": false,
@@ -486,7 +486,7 @@
       ],
       "region": "US",
       "dpa_status": "unknown",
-      "residency_verified_at": "2026-05-10",
+      "residency_verified_at": "2026-11-28",
       "requires_api_key": false,
       "accepts_credentials": false,
       "supports_get": false,
@@ -499,7 +499,7 @@
     {
       "id": "here",
       "name": "HERE Geocoding",
-      "description": "Search HERE Geocoding \u0026 Search (geocode.search.hereapi.com) for addresses, POIs, and administrative areas. Free 1000 transactions/day tier; paid above. EU-resident (Berlin). Requires API key (PluginConfig.APIKey or per-call credentials.here).",
+      "description": "Search HERE Geocoding \u0026 Search (geocode.search.hereapi.com) for addresses, POIs, and administrative areas. Free 1000 transactions/day tier; paid above. Residency unknown; blocked under eu_strict. Requires API key (PluginConfig.APIKey or per-call credentials.here).",
       "category": "places",
       "content_types": [
         "place"
@@ -507,9 +507,9 @@
       "kinds": [
         "place"
       ],
-      "region": "EU",
+      "region": "unknown",
       "dpa_status": "n/a",
-      "residency_verified_at": "2026-05-10",
+      "residency_verified_at": "2026-11-28",
       "requires_api_key": true,
       "accepts_credentials": true,
       "supports_get": false,
@@ -531,7 +531,7 @@
       "kinds": [],
       "region": "US",
       "dpa_status": "unknown",
-      "residency_verified_at": "2026-05-10",
+      "residency_verified_at": "2026-11-28",
       "requires_api_key": false,
       "accepts_credentials": true,
       "supports_get": true,
@@ -550,7 +550,7 @@
       ],
       "region": "US",
       "dpa_status": "covered-by-scc",
-      "residency_verified_at": "2026-05-10",
+      "residency_verified_at": "2026-11-28",
       "requires_api_key": false,
       "accepts_credentials": false,
       "supports_get": false,
@@ -572,7 +572,7 @@
       ],
       "region": "US",
       "dpa_status": "covered-by-scc",
-      "residency_verified_at": "2026-05-10",
+      "residency_verified_at": "2026-11-28",
       "requires_api_key": false,
       "accepts_credentials": false,
       "supports_get": false,
@@ -594,7 +594,7 @@
       ],
       "region": "US",
       "dpa_status": "covered-by-scc",
-      "residency_verified_at": "2026-05-10",
+      "residency_verified_at": "2026-11-28",
       "requires_api_key": true,
       "accepts_credentials": true,
       "supports_get": false,
@@ -617,7 +617,7 @@
       ],
       "region": "US",
       "dpa_status": "covered-by-scc",
-      "residency_verified_at": "2026-05-10",
+      "residency_verified_at": "2026-11-28",
       "requires_api_key": true,
       "accepts_credentials": true,
       "supports_get": false,
@@ -637,9 +637,9 @@
       "kinds": [
         "paper"
       ],
-      "region": "US",
+      "region": "unknown",
       "dpa_status": "covered-by-scc",
-      "residency_verified_at": "2026-05-10",
+      "residency_verified_at": "2026-11-28",
       "requires_api_key": true,
       "accepts_credentials": true,
       "supports_get": false,
@@ -651,7 +651,7 @@
     {
       "id": "linkup",
       "name": "Linkup",
-      "description": "EU-resident web search (Linkup SAS, France) with signed DPA. Primary admit under eu_strict mode.",
+      "description": "EU web search (Linkup SAS, France) with signed DPA. The one EU-resident search source; admitted under eu_strict.",
       "category": "web",
       "content_types": [
         "any"
@@ -662,7 +662,7 @@
       "region": "EU",
       "dpa_status": "signed",
       "subprocessor_url": "https://www.linkup.so/legal/dpa",
-      "residency_verified_at": "2026-05-10",
+      "residency_verified_at": "2026-11-28",
       "requires_api_key": true,
       "accepts_credentials": true,
       "supports_get": false,
@@ -684,7 +684,7 @@
       ],
       "region": "US",
       "dpa_status": "covered-by-scc",
-      "residency_verified_at": "2026-05-10",
+      "residency_verified_at": "2026-11-28",
       "requires_api_key": true,
       "accepts_credentials": true,
       "supports_get": false,
@@ -697,7 +697,7 @@
     {
       "id": "mastodon",
       "name": "Mastodon",
-      "description": "Search public statuses (posts) on a configured Mastodon instance. Mastodon v4+ requires no auth for public-statuses search. Residency follows the configured instance — defaults to EU; operators using a non-EU instance must set extra.region accordingly.",
+      "description": "Search public statuses (posts) on a configured Mastodon instance. Mastodon v4+ requires no auth for public-statuses search. Residency unknown whatever instance is configured; blocked under eu_strict.",
       "category": "social",
       "content_types": [
         "post"
@@ -705,9 +705,9 @@
       "kinds": [
         "post"
       ],
-      "region": "EU",
+      "region": "unknown",
       "dpa_status": "n/a",
-      "residency_verified_at": "2026-05-10",
+      "residency_verified_at": "2026-11-28",
       "requires_api_key": false,
       "accepts_credentials": false,
       "supports_get": false,
@@ -719,7 +719,7 @@
     {
       "id": "mojeek",
       "name": "Mojeek",
-      "description": "Search Mojeek (mojeek.com) — independent UK-based web index. Free dev tier (~1k/mo); paid above. UK-adequacy residency. Per-call credential: mojeek.",
+      "description": "Search Mojeek (mojeek.com) — independent UK-based web index. Free dev tier (~1k/mo); paid above. Residency unknown; blocked under eu_strict. Per-call credential: mojeek.",
       "category": "web",
       "content_types": [
         "paper"
@@ -727,9 +727,9 @@
       "kinds": [
         "web"
       ],
-      "region": "UK-adequacy",
+      "region": "unknown",
       "dpa_status": "n/a",
-      "residency_verified_at": "2026-05-10",
+      "residency_verified_at": "2026-11-28",
       "requires_api_key": true,
       "accepts_credentials": true,
       "supports_get": false,
@@ -751,7 +751,7 @@
       ],
       "region": "US",
       "dpa_status": "covered-by-scc",
-      "residency_verified_at": "2026-05-10",
+      "residency_verified_at": "2026-11-28",
       "requires_api_key": true,
       "accepts_credentials": true,
       "supports_get": false,
@@ -763,7 +763,7 @@
     {
       "id": "nominatim",
       "name": "Nominatim (OSM)",
-      "description": "OpenStreetMap reference geocoder. Comprehensive global coverage. STRICT policy: 1 req/s hard cap on the public endpoint; self-host for higher volume. UK-adequacy residency; admissible under eu_strict.",
+      "description": "OpenStreetMap reference geocoder. Comprehensive global coverage. STRICT policy: 1 req/s hard cap on the public endpoint; self-host for higher volume. Residency unknown; blocked under eu_strict.",
       "category": "places",
       "content_types": [
         "place"
@@ -771,9 +771,9 @@
       "kinds": [
         "place"
       ],
-      "region": "UK-adequacy",
+      "region": "unknown",
       "dpa_status": "n/a",
-      "residency_verified_at": "2026-05-10",
+      "residency_verified_at": "2026-11-28",
       "requires_api_key": false,
       "accepts_credentials": false,
       "supports_get": false,
@@ -794,7 +794,7 @@
       ],
       "region": "US",
       "dpa_status": "covered-by-scc",
-      "residency_verified_at": "2026-05-10",
+      "residency_verified_at": "2026-11-28",
       "requires_api_key": false,
       "accepts_credentials": false,
       "supports_get": true,
@@ -806,7 +806,7 @@
     {
       "id": "openaire",
       "name": "OpenAIRE",
-      "description": "Search OpenAIRE (EU, Greece) — EU-funded research aggregator with publications, datasets, software, and project outputs across 50+ European countries. Returns DOIs for cross-source dedup. Free; optional public-data token via PluginConfig.APIKey or per-call credentials.openaire.",
+      "description": "Search OpenAIRE (Athena RIC, Greece) — EU-funded research aggregator with publications, datasets, software, and project outputs across 50+ European countries. Returns DOIs for cross-source dedup. Free; optional public-data token via PluginConfig.APIKey or per-call credentials.openaire.",
       "category": "academic",
       "content_types": [
         "paper",
@@ -816,9 +816,9 @@
         "paper",
         "dataset"
       ],
-      "region": "EU",
+      "region": "unknown",
       "dpa_status": "n/a",
-      "residency_verified_at": "2026-05-10",
+      "residency_verified_at": "2026-11-28",
       "requires_api_key": false,
       "accepts_credentials": false,
       "supports_get": false,
@@ -837,9 +837,9 @@
         "paper"
       ],
       "kinds": [],
-      "region": "public-research-infrastructure",
+      "region": "US",
       "dpa_status": "n/a",
-      "residency_verified_at": "2026-05-10",
+      "residency_verified_at": "2026-11-28",
       "requires_api_key": false,
       "accepts_credentials": true,
       "supports_get": true,
@@ -858,7 +858,7 @@
       ],
       "region": "US",
       "dpa_status": "covered-by-scc",
-      "residency_verified_at": "2026-05-10",
+      "residency_verified_at": "2026-11-28",
       "requires_api_key": false,
       "accepts_credentials": false,
       "supports_get": false,
@@ -870,7 +870,7 @@
     {
       "id": "osmoverpass",
       "name": "OSM Overpass",
-      "description": "Query OpenStreetMap via the Overpass API. Free, no auth required. Default query is a name regex over nodes/ways/relations; pass raw Overpass QL beginning with '[out:' via filters.categories[0] for full control. EU-hosted by default (overpass-api.de Heidelberg mirror).",
+      "description": "Query OpenStreetMap via the Overpass API. Free, no auth required. Default query is a name regex over nodes/ways/relations; pass raw Overpass QL beginning with '[out:' via filters.categories[0] for full control. Residency unknown; blocked under eu_strict.",
       "category": "places",
       "content_types": [
         "place"
@@ -878,9 +878,9 @@
       "kinds": [
         "place"
       ],
-      "region": "EU",
+      "region": "unknown",
       "dpa_status": "n/a",
-      "residency_verified_at": "2026-05-10",
+      "residency_verified_at": "2026-11-28",
       "requires_api_key": false,
       "accepts_credentials": false,
       "supports_get": false,
@@ -902,7 +902,7 @@
       ],
       "region": "US",
       "dpa_status": "unknown",
-      "residency_verified_at": "2026-05-10",
+      "residency_verified_at": "2026-11-28",
       "requires_api_key": true,
       "accepts_credentials": true,
       "supports_get": false,
@@ -914,7 +914,7 @@
     {
       "id": "photon",
       "name": "Photon (Komoot)",
-      "description": "OpenStreetMap-based geocoder by Komoot (Berlin, DE). Search-as-you-type tolerant, typo-correcting. Apache 2.0 OSS — public endpoint or self-host. EU-resident; admissible under eu_strict.",
+      "description": "OpenStreetMap-based geocoder by Komoot (Berlin, DE). Search-as-you-type tolerant, typo-correcting. Apache 2.0 OSS — public endpoint or self-host. Residency unknown; blocked under eu_strict.",
       "category": "places",
       "content_types": [
         "place"
@@ -922,9 +922,9 @@
       "kinds": [
         "place"
       ],
-      "region": "EU",
+      "region": "unknown",
       "dpa_status": "n/a",
-      "residency_verified_at": "2026-05-10",
+      "residency_verified_at": "2026-11-28",
       "requires_api_key": false,
       "accepts_credentials": false,
       "supports_get": false,
@@ -946,7 +946,7 @@
       ],
       "region": "US",
       "dpa_status": "covered-by-scc",
-      "residency_verified_at": "2026-05-10",
+      "residency_verified_at": "2026-11-28",
       "requires_api_key": false,
       "accepts_credentials": false,
       "supports_get": false,
@@ -964,9 +964,9 @@
         "paper"
       ],
       "kinds": [],
-      "region": "public-research-infrastructure",
+      "region": "US",
       "dpa_status": "n/a",
-      "residency_verified_at": "2026-05-10",
+      "residency_verified_at": "2026-11-28",
       "requires_api_key": false,
       "accepts_credentials": true,
       "supports_get": true,
@@ -985,7 +985,7 @@
       ],
       "region": "US",
       "dpa_status": "unknown",
-      "residency_verified_at": "2026-05-10",
+      "residency_verified_at": "2026-11-28",
       "requires_api_key": false,
       "accepts_credentials": false,
       "supports_get": true,
@@ -1007,7 +1007,7 @@
       ],
       "region": "US",
       "dpa_status": "covered-by-scc",
-      "residency_verified_at": "2026-05-10",
+      "residency_verified_at": "2026-11-28",
       "requires_api_key": true,
       "accepts_credentials": true,
       "supports_get": false,
@@ -1025,9 +1025,9 @@
         "paper"
       ],
       "kinds": [],
-      "region": "public-research-infrastructure",
+      "region": "US",
       "dpa_status": "n/a",
-      "residency_verified_at": "2026-05-10",
+      "residency_verified_at": "2026-11-28",
       "requires_api_key": false,
       "accepts_credentials": true,
       "supports_get": true,
@@ -1046,7 +1046,7 @@
       ],
       "region": "US",
       "dpa_status": "unknown",
-      "residency_verified_at": "2026-05-10",
+      "residency_verified_at": "2026-11-28",
       "requires_api_key": true,
       "accepts_credentials": true,
       "supports_get": false,
@@ -1067,7 +1067,7 @@
       ],
       "region": "US",
       "dpa_status": "covered-by-scc",
-      "residency_verified_at": "2026-05-10",
+      "residency_verified_at": "2026-11-28",
       "requires_api_key": true,
       "accepts_credentials": true,
       "supports_get": false,
@@ -1090,7 +1090,7 @@
       ],
       "region": "US",
       "dpa_status": "covered-by-scc",
-      "residency_verified_at": "2026-05-10",
+      "residency_verified_at": "2026-11-28",
       "requires_api_key": true,
       "accepts_credentials": true,
       "supports_get": false,
@@ -1102,7 +1102,7 @@
     {
       "id": "staan",
       "name": "Staan",
-      "description": "EU web search on a proprietary European index (Staan / European Search Perspective, Paris; hosted on OVHcloud France). Paid; 1,000 free requests/month, then €2 per 1,000. 10 results per page, up to 4 pages. Per-call credential: staan.",
+      "description": "Web search on a proprietary European index (Staan / European Search Perspective, Paris). Residency unknown; blocked under eu_strict. Paid; 1,000 free requests/month, then €2 per 1,000. 10 results per page, up to 4 pages. Per-call credential: staan.",
       "category": "web",
       "content_types": [
         "any"
@@ -1110,10 +1110,10 @@
       "kinds": [
         "web"
       ],
-      "region": "EU",
+      "region": "unknown",
       "dpa_status": "signed",
       "subprocessor_url": "https://staan.ai/privacy-policy",
-      "residency_verified_at": "2026-10-19",
+      "residency_verified_at": "2026-11-28",
       "requires_api_key": true,
       "accepts_credentials": true,
       "supports_get": false,
@@ -1136,7 +1136,7 @@
       ],
       "region": "US",
       "dpa_status": "covered-by-scc",
-      "residency_verified_at": "2026-05-10",
+      "residency_verified_at": "2026-11-28",
       "requires_api_key": false,
       "accepts_credentials": false,
       "supports_get": false,
@@ -1149,7 +1149,7 @@
     {
       "id": "tomtom",
       "name": "TomTom Search",
-      "description": "Commercial EU-resident place search by TomTom (Amsterdam, NL). Strong POI coverage, 2,500 free requests/day. EU-resident; admissible under eu_strict.",
+      "description": "Commercial place search by TomTom (Amsterdam, NL). Strong POI coverage, 2,500 free requests/day. Residency unknown; blocked under eu_strict.",
       "category": "places",
       "content_types": [
         "place"
@@ -1157,9 +1157,9 @@
       "kinds": [
         "place"
       ],
-      "region": "EU",
+      "region": "unknown",
       "dpa_status": "signed",
-      "residency_verified_at": "2026-05-10",
+      "residency_verified_at": "2026-11-28",
       "requires_api_key": true,
       "accepts_credentials": true,
       "supports_get": false,
@@ -1179,9 +1179,9 @@
       "kinds": [
         "paper"
       ],
-      "region": "public-research-infrastructure",
+      "region": "US",
       "dpa_status": "n/a",
-      "residency_verified_at": "2026-05-10",
+      "residency_verified_at": "2026-11-28",
       "requires_api_key": false,
       "accepts_credentials": false,
       "supports_get": true,
@@ -1202,7 +1202,7 @@
       ],
       "region": "US",
       "dpa_status": "covered-by-scc",
-      "residency_verified_at": "2026-05-10",
+      "residency_verified_at": "2026-11-28",
       "requires_api_key": false,
       "accepts_credentials": false,
       "supports_get": true,
@@ -1222,9 +1222,9 @@
       "kinds": [
         "fact"
       ],
-      "region": "public-research-infrastructure",
+      "region": "US",
       "dpa_status": "n/a",
-      "residency_verified_at": "2026-05-10",
+      "residency_verified_at": "2026-11-28",
       "requires_api_key": false,
       "accepts_credentials": false,
       "supports_get": false,
@@ -1236,7 +1236,7 @@
     {
       "id": "wikimedia",
       "name": "Wikimedia Commons",
-      "description": "100M+ openly-licensed images, audio, and video on Wikimedia Commons. License (e.g. CC BY-SA) is first-class — Publication.License and ImageData.License are always populated for downstream-safe reuse. Tagged public-research-infrastructure (US-hosted but openly-licensed public infrastructure).",
+      "description": "100M+ openly-licensed images, audio, and video on Wikimedia Commons. License (e.g. CC BY-SA) is first-class — Publication.License and ImageData.License are always populated for downstream-safe reuse. US-hosted; blocked under eu_strict.",
       "category": "images",
       "content_types": [
         "image"
@@ -1244,9 +1244,9 @@
       "kinds": [
         "image"
       ],
-      "region": "public-research-infrastructure",
+      "region": "US",
       "dpa_status": "n/a",
-      "residency_verified_at": "2026-05-10",
+      "residency_verified_at": "2026-11-28",
       "requires_api_key": false,
       "accepts_credentials": false,
       "supports_get": false,
@@ -1266,9 +1266,9 @@
       "kinds": [
         "encyclopedia"
       ],
-      "region": "public-research-infrastructure",
+      "region": "US",
       "dpa_status": "n/a",
-      "residency_verified_at": "2026-05-10",
+      "residency_verified_at": "2026-11-28",
       "requires_api_key": false,
       "accepts_credentials": false,
       "supports_get": true,
@@ -1290,7 +1290,7 @@
       ],
       "region": "US",
       "dpa_status": "covered-by-scc",
-      "residency_verified_at": "2026-05-10",
+      "residency_verified_at": "2026-11-28",
       "requires_api_key": true,
       "accepts_credentials": true,
       "supports_get": false,
@@ -1312,7 +1312,7 @@
       ],
       "region": "US",
       "dpa_status": "covered-by-scc",
-      "residency_verified_at": "2026-05-10",
+      "residency_verified_at": "2026-11-28",
       "requires_api_key": true,
       "accepts_credentials": true,
       "supports_get": true,
@@ -1324,7 +1324,7 @@
     {
       "id": "zenodo",
       "name": "Zenodo",
-      "description": "Search Zenodo (CERN-hosted, EU) for open-access papers, datasets, software, and other research outputs. Returns DOIs for cross-source dedup with arXiv/CrossRef/OpenAlex. Free, no auth required. Filters: resource_type (categories), publication_date range.",
+      "description": "Search Zenodo (CERN, Geneva) for open-access papers, datasets, software, and other research outputs. Returns DOIs for cross-source dedup with arXiv/CrossRef/OpenAlex. Free, no auth required. Filters: resource_type (categories), publication_date range.",
       "category": "academic",
       "content_types": [
         "paper",
@@ -1334,9 +1334,9 @@
         "paper",
         "dataset"
       ],
-      "region": "EU",
+      "region": "unknown",
       "dpa_status": "n/a",
-      "residency_verified_at": "2026-05-10",
+      "residency_verified_at": "2026-11-28",
       "requires_api_key": false,
       "accepts_credentials": false,
       "supports_get": true,

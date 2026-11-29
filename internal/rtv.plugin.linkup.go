@@ -10,6 +10,7 @@ import (
 	"net/http"
 	"strings"
 	"sync"
+	"time"
 )
 
 // ---------------------------------------------------------------------------
@@ -54,6 +55,9 @@ const (
 	// for a missing discriminator is how an upstream shape change reads as
 	// "nothing found".
 	linkupResultTypeText = "text"
+
+	// linkupDateLayout is the observed `publishedAt` shape (YYYY-MM-DD).
+	linkupDateLayout = "2006-01-02"
 
 	linkupLogMsgAllRowsDropped = "linkup: upstream returned results but none mapped"
 	linkupLogKeyMappedCnt      = "mapped_result_count"
@@ -330,8 +334,9 @@ func linkupResultToPublication(r linkupResult) Publication {
 		URL:         r.URL,
 	}
 
-	if len(r.PublishedAt) >= len("2006-01-02") {
-		pub.Published = r.PublishedAt[:len("2006-01-02")]
+	publishedAt := linkupPublishedAtRFC3339(r.PublishedAt)
+	if publishedAt != "" {
+		pub.Published = publishedAt[:len(linkupDateLayout)]
 	}
 
 	body := r.Content
@@ -346,10 +351,34 @@ func linkupResultToPublication(r linkupResult) Publication {
 	if body != "" {
 		meta[smetaSnippet] = truncateSnippet(body)
 	}
+	// The router's published-window trim reads smetaPublishedAt (RFC3339), never
+	// Publication.Published — without it a StrictPublishedAt search drops EVERY
+	// linkup row, dated or not.
+	if publishedAt != "" {
+		meta[smetaPublishedAt] = publishedAt
+	}
 	if len(meta) > 0 {
 		pub.SourceMetadata = meta
 	}
 	return pub
+}
+
+// linkupPublishedAtRFC3339 normalises linkup's `publishedAt` (observed as
+// YYYY-MM-DD; an RFC3339 timestamp is accepted too) to RFC3339 UTC — the one
+// shape the router's published-window trim parses. Unparseable or absent → "",
+// so the row is treated as undated rather than given a fabricated date.
+func linkupPublishedAtRFC3339(raw string) string {
+	raw = strings.TrimSpace(raw)
+	if raw == "" {
+		return ""
+	}
+	if t, err := time.Parse(time.RFC3339, raw); err == nil {
+		return t.UTC().Format(time.RFC3339)
+	}
+	if t, err := time.Parse(linkupDateLayout, raw); err == nil {
+		return t.UTC().Format(time.RFC3339)
+	}
+	return ""
 }
 
 // linkupResultTypes counts the `type` values of an answer, for the

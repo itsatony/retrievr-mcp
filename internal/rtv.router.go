@@ -53,6 +53,7 @@ const (
 	logMsgCacheMiss          = "cache miss"
 	logMsgFallbackAttempt    = "fallback chain attempt"
 	logMsgAllRowsDropped     = "sources returned results but none survived merge"
+	logMsgWindowDroppedAll   = "published window excluded every result"
 )
 
 // ---------------------------------------------------------------------------
@@ -677,7 +678,9 @@ func (r *Router) Search(
 	// published_at are kept by default and dropped only when
 	// Filters.StrictPublishedAt is true. Runs before sort so the truncate
 	// pages over the post-filtered set.
+	preWindowRows := len(allResults)
 	allResults = filterByPublishedWindow(allResults, params.Filters)
+	windowEmptied := preWindowRows > 0 && len(allResults) == 0
 
 	// Step 8: Sort.
 	allResults = sortResults(allResults, params.Sort)
@@ -699,9 +702,21 @@ func (r *Router) Search(
 	}
 
 	// ⚠ N>0 IN, 0 OUT IS NOT "NOTHING FOUND". If the sources answered with rows and the
-	// merge steps (dedup, window trim, truncation) dropped every one, the caller still gets
-	// an empty success — so say so loudly; that is the shape of itsatony/retrievr-mcp#8.
-	if upstreamRows > 0 && len(allResults) == 0 {
+	// merge steps (dedup, truncation) dropped every one, the caller still gets an empty
+	// success — so say so loudly; that is the shape of itsatony/retrievr-mcp#8.
+	//
+	// The published-window trim emptying the set is the CALLER's filter doing its job
+	// (e.g. StrictPublishedAt over a source that dates few rows), not a defect, so it is
+	// logged at Info under its own message — a WARN there would fire on every such
+	// search and bury the one shape this guard exists to surface.
+	switch {
+	case upstreamRows > 0 && len(allResults) == 0 && windowEmptied:
+		r.logger.Info(logMsgWindowDroppedAll,
+			slog.String(LogKeyRequestID, requestID),
+			slog.Int(LogKeyUpstreamCnt, upstreamRows),
+			slog.Any(LogKeySources, sourcesQueried),
+		)
+	case upstreamRows > 0 && len(allResults) == 0:
 		r.logger.Warn(logMsgAllRowsDropped,
 			slog.String(LogKeyRequestID, requestID),
 			slog.Int(LogKeyUpstreamCnt, upstreamRows),

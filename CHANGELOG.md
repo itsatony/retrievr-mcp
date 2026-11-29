@@ -27,13 +27,23 @@ while LinkUp had answered 20 rows.
   Limit 0 → 0 rows (old) vs 10 (new); the plugin itself mapped all 20.
 - LinkUp: a row with **no `type`** is consumed as well as `type: "text"`
   (`image` is still skipped); a row without a `url` is skipped. `publishedAt`
-  (`YYYY-MM-DD`, present on some rows) maps to `Publication.Published`.
+  (`YYYY-MM-DD`, present on some rows) maps to `Publication.Published` AND,
+  normalised to RFC3339, to `source_metadata.published_at` — the field the
+  router's published-window trim actually reads. Without it a
+  `strict_published_at` search dropped EVERY LinkUp row as undated, and a
+  non-strict window never excluded a dated one. An unparseable date is left
+  out, never guessed.
+- A **negative** limit, which used to panic on `allResults[:params.Limit]`, is
+  normalised to the default like an unset one.
 
 ### Added
 
 - WARN `sources returned results but none survived merge` (router, with
   `upstream_result_count`, `limit`, `sources`) when the sources answered with
-  rows and dedup / window trim / truncation dropped them all.
+  rows and dedup / truncation dropped them all. When the caller's own
+  published window is what excluded every row, it is logged at INFO as
+  `published window excluded every result` instead — the filter doing its job,
+  not the #8 shape. Neither line carries the query.
 - WARN `linkup: upstream returned results but none mapped` (plugin, on
   `slog.Default()`, with the `type` counts) when LinkUp answered rows and none
   mapped.

@@ -161,9 +161,51 @@ func TestLinkup_Search_UpstreamErrorsAreErrorsNeverEmptyResults(t *testing.T) {
 	}
 }
 
-// The router's own N>0-in / 0-out WARN: rows that the merge steps drop must
-// not read as "nothing found" in the logs.
-func TestRouter_WarnsWhenSourcesAnsweredButNoRowSurvived(t *testing.T) {
+// The published-window trim honours linkup's publishedAt: under
+// StrictPublishedAt a row dated INSIDE the window is kept, a row dated outside
+// it is dropped BY ITS DATE, and an undated row is dropped as undated. Before
+// the date reached smetaPublishedAt every linkup row was dropped as undated.
+func TestRouter_StrictWindowHonoursLinkupPublishedAt(t *testing.T) {
+	t.Parallel()
+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, _ *http.Request) {
+		w.Header().Set("Content-Type", "application/json")
+		_, _ = io.WriteString(w, `{"results":[`+
+			`{"type":"text","name":"New","url":"https://new.example","content":"x","publishedAt":"2024-06-01"},`+
+			`{"type":"text","name":"Old","url":"https://old.example","content":"x","publishedAt":"2001-01-01"},`+
+			`{"type":"text","name":"Undated","url":"https://undated.example","content":"x"}]}`)
+	}))
+	defer srv.Close()
+	plugins := map[string]SourcePlugin{SourceLinkup: newLinkupTestPlugin(t, srv.URL, linkupTestServerKey)}
+	r := newTestRouterWithPlugins(t, plugins)
+
+	merged, err := r.Search(context.Background(), SearchParams{
+		Query:   "q",
+		Filters: SearchFilters{PublishedAfter: "2020-01-01T00:00:00Z", StrictPublishedAt: true},
+	}, nil, nil)
+	require.NoError(t, err)
+	require.Len(t, merged.Results, 1)
+	assert.Equal(t, "New", merged.Results[0].Title)
+	assert.Equal(t, "2024-06-01", merged.Results[0].Published)
+}
+
+func TestLinkupPublishedAtRFC3339(t *testing.T) {
+	t.Parallel()
+	cases := map[string]string{
+		"":                          "",
+		"2018-11-07":                "2018-11-07T00:00:00Z",
+		" 2018-11-07 ":              "2018-11-07T00:00:00Z",
+		"2018-11-07T10:00:00+02:00": "2018-11-07T08:00:00Z",
+		"yesterday":                 "",
+		"2018-13-40":                "",
+	}
+	for in, want := range cases {
+		assert.Equal(t, want, linkupPublishedAtRFC3339(in), "input %q", in)
+	}
+}
+
+// When the CALLER's published window excludes every row, that is the filter
+// doing its job: logged at Info under its own message, never the #8 WARN.
+func TestRouter_WindowEmptyingIsInfoNotWarn(t *testing.T) {
 	t.Parallel()
 	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, _ *http.Request) {
 		w.Header().Set("Content-Type", "application/json")
@@ -179,10 +221,25 @@ func TestRouter_WarnsWhenSourcesAnsweredButNoRowSurvived(t *testing.T) {
 
 	merged, err := r.Search(context.Background(), SearchParams{
 		Query:   "q",
-		Filters: SearchFilters{PublishedAfter: "2020-01-01T00:00:00Z", StrictPublishedAt: true},
+		Filters: SearchFilters{PublishedAfter: "2020-01-01T00:00:00Z"},
 	}, nil, nil)
 	require.NoError(t, err)
-	assert.Empty(t, merged.Results)
-	assert.Contains(t, buf.String(), logMsgAllRowsDropped)
+	assert.Empty(t, merged.Results, "dated before the window, dropped by its date even without strict")
+	assert.Contains(t, buf.String(), logMsgWindowDroppedAll)
 	assert.Contains(t, buf.String(), `"upstream_result_count":1`)
+	assert.Contains(t, buf.String(), `"level":"INFO"`)
+	assert.NotContains(t, buf.String(), logMsgAllRowsDropped)
+}
+
+// A negative Limit used to reach `allResults[:params.Limit]` and panic; it is
+// normalised to the default exactly like an unset one.
+func TestRouter_NegativeLimitIsTheDefault(t *testing.T) {
+	t.Parallel()
+	srv, n := linkupRecordedServer(t)
+	plugins := map[string]SourcePlugin{SourceLinkup: newLinkupTestPlugin(t, srv.URL, linkupTestServerKey)}
+	r := newTestRouterWithPlugins(t, plugins)
+
+	merged, err := r.Search(context.Background(), SearchParams{Query: "GDPR", Limit: -1}, nil, nil)
+	require.NoError(t, err)
+	assert.Len(t, merged.Results, min(n, DefaultSearchLimit))
 }

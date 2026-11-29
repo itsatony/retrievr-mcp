@@ -6,6 +6,7 @@ import (
 	"encoding/json"
 	"fmt"
 	"io"
+	"log/slog"
 	"net/http"
 	"strings"
 	"sync"
@@ -18,8 +19,10 @@ import (
 //   POST https://api.linkup.so/v1/search
 //   Headers: Authorization: Bearer <key>, content-type: application/json
 //   Body: { q, depth, outputType, includeImages }
-//   Response (outputType=searchResults):
-//     { results: [ { type, name, url, content } ] }
+//   Response (outputType=searchResults) — RECORDED LIVE 2026-11-29, fixture
+//   testdata/linkup_search_searchResults_2026-11-29.json:
+//     { results: [ { type, name, url, content, favicon, publishedAt? } ] }
+//   `type` was "text" on every row; `publishedAt` (YYYY-MM-DD) is on some rows only.
 //
 // Residency: **EU** (Linkup SAS, France) with a signed DPA. Primary admit
 // in eu_strict mode and, since v2.30.0 (owner ruling 2026-11-28), the ONLY
@@ -45,6 +48,16 @@ const (
 	linkupCategoriesHint = "general web (EU-resident); preferred under eu_strict mode"
 
 	linkupSubprocessorURL = "https://www.linkup.so/legal/dpa"
+
+	// linkupResultTypeText is the one result type consumed. An ABSENT type is
+	// consumed too (v2.30.1): searchResults is a text output, and dropping rows
+	// for a missing discriminator is how an upstream shape change reads as
+	// "nothing found".
+	linkupResultTypeText = "text"
+
+	linkupLogMsgAllRowsDropped = "linkup: upstream returned results but none mapped"
+	linkupLogKeyMappedCnt      = "mapped_result_count"
+	linkupLogKeyTypes          = "result_types"
 )
 
 // Extra-key constants (PluginConfig.Extra).
@@ -73,11 +86,14 @@ type linkupSearchResponse struct {
 }
 
 type linkupResult struct {
-	Type    string `json:"type"` // "text" | "image" — we only consume "text"
-	Name    string `json:"name"` // title
-	URL     string `json:"url"`
-	Content string `json:"content,omitempty"` // snippet / extract
-	Snippet string `json:"snippet,omitempty"` // legacy field name
+	Type        string `json:"type"` // "text" | "image" — we consume "text" and an absent type
+	Name        string `json:"name"` // title
+	URL         string `json:"url"`
+	Content     string `json:"content,omitempty"`     // snippet / extract
+	Snippet     string `json:"snippet,omitempty"`     // legacy field name
+	PublishedAt string `json:"publishedAt,omitempty"` // YYYY-MM-DD, on some rows only
+	// Deliberately NOT decoded: `favicon` (a linkup-hosted favicon proxy URL;
+	// nothing in Publication carries it).
 }
 
 // ---------------------------------------------------------------------------
@@ -223,10 +239,21 @@ func (p *LinkupPlugin) Search(ctx context.Context, params SearchParams) (*Search
 
 	pubs := make([]Publication, 0, len(resp.Results))
 	for _, r := range resp.Results {
-		if r.Type != "text" {
+		if r.Type != "" && r.Type != linkupResultTypeText {
 			continue // skip image/binary results
 		}
+		if r.URL == "" {
+			continue // a row with no address cannot be cited or deduplicated
+		}
 		pubs = append(pubs, linkupResultToPublication(r))
+	}
+	if len(resp.Results) > 0 && len(pubs) == 0 {
+		slog.Default().WarnContext(ctx, linkupLogMsgAllRowsDropped,
+			slog.String(LogKeySource, linkupPluginID),
+			slog.Int(LogKeyUpstreamCnt, len(resp.Results)),
+			slog.Int(linkupLogKeyMappedCnt, 0),
+			slog.Any(linkupLogKeyTypes, linkupResultTypes(resp.Results)),
+		)
 	}
 
 	limit := params.Limit
@@ -303,6 +330,10 @@ func linkupResultToPublication(r linkupResult) Publication {
 		URL:         r.URL,
 	}
 
+	if len(r.PublishedAt) >= len("2006-01-02") {
+		pub.Published = r.PublishedAt[:len("2006-01-02")]
+	}
+
 	body := r.Content
 	if body == "" {
 		body = r.Snippet
@@ -319,6 +350,16 @@ func linkupResultToPublication(r linkupResult) Publication {
 		pub.SourceMetadata = meta
 	}
 	return pub
+}
+
+// linkupResultTypes counts the `type` values of an answer, for the
+// all-dropped WARN — enough to see a shape change without logging content.
+func linkupResultTypes(results []linkupResult) map[string]int {
+	out := make(map[string]int, 2)
+	for _, r := range results {
+		out[r.Type]++
+	}
+	return out
 }
 
 // ---------------------------------------------------------------------------

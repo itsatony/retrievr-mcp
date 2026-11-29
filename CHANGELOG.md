@@ -5,6 +5,51 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/),
 and this project adheres to [Semantic Versioning](https://semver.org/).
 
+## [2.30.1] - 2026-11-29
+
+Patch release. **An embedded search with no limit returned 0 results** —
+itsatony/retrievr-mcp#8 (tracker vAudience/atlas#1216). With LinkUp the only EU
+source, every AIgentFlow `search://retrievr` step answered "0 results" in ~1.5 s
+while LinkUp had answered 20 rows.
+
+### Fixed
+
+- **Root cause — `Router.Search` truncated to `params.Limit` even when it was 0**
+  (`internal/rtv.router.go`, Step 9: `allResults = allResults[:params.Limit]`).
+  An embedding caller that passes no limit gets Go's zero value, so every row
+  was cut and the call returned an empty success with `has_more: true`.
+  AIgentFlow passes 0 for a step without `limit`. The MCP tool and `Stream`
+  already defaulted to 10; the library path (`pkg/retrievr.Client.Search`,
+  `SearchV2`) did not. A limit ≤ 0 is now `DefaultSearchLimit` (10), set
+  before the cache key and the fan-out headroom are derived. The defect is as
+  old as the router and hit every source; it became visible when LinkUp became
+  the only source. Proven live 2026-11-29 through the real plugin and router:
+  Limit 0 → 0 rows (old) vs 10 (new); the plugin itself mapped all 20.
+- LinkUp: a row with **no `type`** is consumed as well as `type: "text"`
+  (`image` is still skipped); a row without a `url` is skipped. `publishedAt`
+  (`YYYY-MM-DD`, present on some rows) maps to `Publication.Published`.
+
+### Added
+
+- WARN `sources returned results but none survived merge` (router, with
+  `upstream_result_count`, `limit`, `sources`) when the sources answered with
+  rows and dedup / window trim / truncation dropped them all.
+- WARN `linkup: upstream returned results but none mapped` (plugin, on
+  `slog.Default()`, with the `type` counts) when LinkUp answered rows and none
+  mapped.
+- Contract tests against a **recorded real LinkUp answer**
+  (`internal/testdata/linkup_search_searchResults_2026-11-29.json`, eight rows,
+  content shortened): every row maps, and the router with an unset limit
+  returns them. Plus: 401/403/429/5xx/undecodable bodies are errors, never 0
+  results. Revert-checked: the router test fails against 2.30.0.
+- `internal/rtv.plugin.linkup_live_test.go` (build tag `linkuplive`, not in
+  `make ci`): a hand-run probe through the real plugin and router with
+  `RETRIEVR_LINKUP_API_KEY`.
+
+### Consumers
+
+- AIgentFlow, atlas and obol: repin to **v2.30.1** (obol: rather than 2.30.0).
+
 ## [2.30.0] - 2026-11-28
 
 Minor release. **Linkup is the only EU source.** Owner ruling 2026-11-28

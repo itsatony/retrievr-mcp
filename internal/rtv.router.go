@@ -52,6 +52,7 @@ const (
 	logMsgCacheHit           = "cache hit"
 	logMsgCacheMiss          = "cache miss"
 	logMsgFallbackAttempt    = "fallback chain attempt"
+	logMsgAllRowsDropped     = "sources returned results but none survived merge"
 )
 
 // ---------------------------------------------------------------------------
@@ -422,6 +423,20 @@ func (r *Router) Search(
 		return nil, err
 	}
 
+	// Step 0b: AN UNSET LIMIT IS THE DEFAULT, NEVER ZERO (v2.30.1).
+	//
+	// ⛔ Step 9 truncates with `allResults[:params.Limit]`, so a Limit of 0 — the Go zero
+	// value every embedding caller gets when its own request carries no limit — cut EVERY
+	// result away and answered a successful, empty search with HasMore=true. AIgentFlow's
+	// search://retrievr step passes 0 for a step with no `limit`, so with LinkUp as the
+	// only EU source every such step "found nothing" in ~1.5 s while LinkUp had answered
+	// 20 rows (itsatony/retrievr-mcp#8). The MCP tool and Stream already defaulted; the
+	// library path was the one that did not. Normalised here, before the cache key and the
+	// fan-out headroom are derived from it.
+	if params.Limit <= 0 {
+		params.Limit = DefaultSearchLimit
+	}
+
 	// Step 0: EU-mode refusal path (Hook #5). Reject eu_strict + explicit
 	// non-EU sources up-front rather than silently dropping them.
 	if err := validateEUModeSources(sources, r.plugins, r.euMode, r.euIncludePublicResearch); err != nil {
@@ -642,6 +657,10 @@ func (r *Router) Search(
 		failures = appendFailures(failures, extra)
 	}
 
+	// upstreamRows is what the sources answered with, before any post-merge step
+	// can drop a row — the basis of the "N>0 in, 0 out" WARN below.
+	upstreamRows := len(allResults)
+
 	// Step 6-7: Dedup.
 	if r.dedupEnabled {
 		allResults = dedup(allResults)
@@ -677,6 +696,18 @@ func (r *Router) Search(
 	} else if len(allResults) > params.Limit {
 		allResults = allResults[:params.Limit]
 		hasMore = true
+	}
+
+	// ⚠ N>0 IN, 0 OUT IS NOT "NOTHING FOUND". If the sources answered with rows and the
+	// merge steps (dedup, window trim, truncation) dropped every one, the caller still gets
+	// an empty success — so say so loudly; that is the shape of itsatony/retrievr-mcp#8.
+	if upstreamRows > 0 && len(allResults) == 0 {
+		r.logger.Warn(logMsgAllRowsDropped,
+			slog.String(LogKeyRequestID, requestID),
+			slog.Int(LogKeyUpstreamCnt, upstreamRows),
+			slog.Int(LogKeyLimit, params.Limit),
+			slog.Any(LogKeySources, sourcesQueried),
+		)
 	}
 
 	// Track fallback-walked status for audit. The fallback block above mutates
